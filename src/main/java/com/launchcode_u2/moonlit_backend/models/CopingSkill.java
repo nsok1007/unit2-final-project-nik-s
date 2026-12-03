@@ -2,12 +2,14 @@ package com.launchcode_u2.moonlit_backend.models;
 
 import jakarta.persistence.*;
 
+import java.util.Objects;
+
 @Entity
 @Table(name = "cskills")
 public class CopingSkill {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     private String title;
     private String description;
@@ -21,11 +23,11 @@ public class CopingSkill {
         this.moonlit_default = moonlit_default;
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -56,5 +58,19 @@ public class CopingSkill {
     @Override
     public String toString() {
         return title + "(" + description + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o==null || getClass() != o.getClass())
+            return false;
+        CopingSkill copingSkill = (CopingSkill) o;
+        return id == copingSkill.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 }
