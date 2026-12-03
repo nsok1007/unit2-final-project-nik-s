@@ -2,6 +2,7 @@ package com.launchcode_u2.moonlit_backend.models;
 
 import jakarta.persistence.*;
 
+import java.util.List;
 import java.util.Objects;
 
 @Entity
@@ -13,6 +14,11 @@ public class CopingSkill {
 
     private String title;
     private String description;
+
+
+    private List<CopingSkill> copingSkills;
+
+    @Column(columnDefinition = "boolean default false") // sets false automatically if the value is not provided
     private boolean moonlit_default;
 
     public CopingSkill() {};
