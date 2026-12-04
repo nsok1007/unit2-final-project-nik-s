@@ -39,7 +39,7 @@ public class CopingSkillController {
     }
 
     // Retrieve a specific coping skill via id#
-    // HTTP GET http://localhost:8080/moonlit/copingskills/details/12 (EX)
+    // HTTP GET http://localhost:8080/moonlit/copingskills/details/16 (EX)
     @GetMapping(value="/details/{copingSkillId}", produces= MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> getCopingSkillById(@PathVariable Long copingSkillId) throws NoResourceFoundException {
         CopingSkill copingSkill = copingSkillRepository.findById(copingSkillId).orElse(null);
@@ -60,7 +60,7 @@ public class CopingSkillController {
         copingSkillRepository.save(copingSkill);
         UserLibrary userLibrary = new UserLibrary(user, copingSkill);
         userLibraryRepository.save(userLibrary);
-        return new ResponseEntity<>(copingSkill, HttpStatus.CREATED);
+        return new ResponseEntity<>(copingSkill, HttpStatus.CREATED); // 201 success
     }
 
 
@@ -74,7 +74,7 @@ public class CopingSkillController {
 //    }
 
     // Update coping skill record in the database to REFLECT edits made on front-end
-    // HTTP PUT @ http://localhost:8080/moonlit/copingskills/details/12 (EX)
+    // HTTP PUT @ http://localhost:8080/moonlit/copingskills/details/16 (EX)
     @PutMapping(value="/details/{copingSkillId}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> updateCopingSkillById(@PathVariable Long copingSkillId) throws NoResourceFoundException {
         CopingSkill copingSkill = copingSkillRepository.findById(copingSkillId).orElse(null);
@@ -87,7 +87,7 @@ public class CopingSkillController {
     }
 
     // Delete an existing coping skill from the database
-    // HTTP DELTE @ http://localhost:8080/moonlit/copingskills/delete/12 (EX)
+    // HTTP DELTE @ http://localhost:8080/moonlit/copingskills/delete/16 (EX)
     @DeleteMapping(value="/delete/{copingSkillId}")
     public ResponseEntity<?> deleteCopingSkill(@PathVariable Long copingSkillId) throws NoResourceFoundException {
         CopingSkill copingSkill = copingSkillRepository.findById(copingSkillId).orElse(null);
