@@ -19,14 +19,14 @@ public class CopingSkill {
     private List<CopingSkill> copingSkills;
 
     @Column(columnDefinition = "boolean default false") // sets false automatically if the value is not provided
-    private boolean moonlit_default;
+    private boolean moonlitDefault;
 
     public CopingSkill() {};
 
-    public CopingSkill(String title, String description, boolean moonlit_default) {
+    public CopingSkill(String title, String description, boolean moonlitDefault) {
         this.title = title;
         this.description = description;
-        this.moonlit_default = moonlit_default;
+        this.moonlitDefault = moonlitDefault;
     }
 
     public Long getId() {
@@ -53,12 +53,12 @@ public class CopingSkill {
         this.description = description;
     }
 
-    public boolean isMoonlit_default() {
-        return moonlit_default;
+    public boolean isMoonlitDefault() {
+        return moonlitDefault;
     }
 
-    public void setMoonlit_default(boolean moonlit_default) {
-        this.moonlit_default = moonlit_default;
+    public void setMoonlitDefault(boolean moonlitDefault) {
+        this.moonlitDefault = moonlitDefault;
     }
 
     @Override
