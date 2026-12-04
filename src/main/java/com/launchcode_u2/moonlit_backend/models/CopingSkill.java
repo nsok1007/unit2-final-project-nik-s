@@ -15,6 +15,8 @@ public class CopingSkill {
     private Long id;
 
     private String title;
+
+    @Lob
     private String description;
 
     @OneToMany(mappedBy="copingSkill")

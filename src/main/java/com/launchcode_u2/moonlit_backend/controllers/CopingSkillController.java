@@ -51,15 +51,23 @@ public class CopingSkillController {
         }
     }
 
-    // Save new coping skill to the database
+    // Save new custom coping skill to the database
     // HTTP POST @ http://localhost:8080/moonlit/copingskills/add
-    @PostMapping(value="/add", consumes=MediaType.APPLICATION_JSON_VALUE, produces=MediaType.APPLICATION_JSON_VALUE) //double check if consumes=MediaType is required
+//    @PostMapping(value="/add", consumes=MediaType.APPLICATION_JSON_VALUE, produces=MediaType.APPLICATION_JSON_VALUE) //double check if consumes=MediaType is required
+//    public ResponseEntity<?> addNewCopingSkill(@RequestBody CopingSkillDTO copingSkillData) {
+//        User user = userRepository.findById(copingSkillData.getUserId()).orElse(null);
+//        CopingSkill copingSkill = new CopingSkill(copingSkillData.getTitle(), copingSkillData.getDescription(), false);
+//        copingSkillRepository.save(copingSkill);
+//        UserLibrary userLibrary = new UserLibrary(user, copingSkill);
+//        userLibraryRepository.save(userLibrary);
+//        return new ResponseEntity<>(copingSkill, HttpStatus.CREATED);
+//    }
+
+    // Following POST Request is strictly for populating default coping skills/initial data
+    @PostMapping(value="/add/default", consumes=MediaType.APPLICATION_JSON_VALUE, produces=MediaType.APPLICATION_JSON_VALUE) //double check if consumes=MediaType is required
     public ResponseEntity<?> addNewCopingSkill(@RequestBody CopingSkillDTO copingSkillData) {
-        User user = userRepository.findById(copingSkillData.getUserId()).orElse(null);
-        CopingSkill copingSkill = new CopingSkill(copingSkillData.getTitle(), copingSkillData.getDescription(), false);
+        CopingSkill copingSkill = new CopingSkill(copingSkillData.getTitle(), copingSkillData.getDescription(), true);
         copingSkillRepository.save(copingSkill);
-        UserLibrary userLibrary = new UserLibrary(user, copingSkill);
-        userLibraryRepository.save(userLibrary);
         return new ResponseEntity<>(copingSkill, HttpStatus.CREATED);
     }
 
