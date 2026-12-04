@@ -41,7 +41,7 @@ public class CopingSkillController {
     // Retrieve a specific coping skill via id#
     // HTTP GET http://localhost:8080/moonlit/copingskills/details/12 (EX)
     @GetMapping(value="/details/{copingSkillId}", produces= MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> getCopingSkillById(@PathVariable int copingSkillId) throws NoResourceFoundException {
+    public ResponseEntity<?> getCopingSkillById(@PathVariable Long copingSkillId) throws NoResourceFoundException {
         CopingSkill copingSkill = copingSkillRepository.findById(copingSkillId).orElse(null);
         if (copingSkill == null) {
             String path = "/moonlit/copingskills/details/" + copingSkillId;
@@ -66,7 +66,7 @@ public class CopingSkillController {
     // Update coping skill record in the database to REFLECT edits made on front-end
     // HTTP PUT @ http://localhost:8080/moonlit/copingskills/details/12 (EX)
     @PutMapping(value="/details/{copingSkillId}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> updateCopingSkillById(@PathVariable int copingSkillId) throws NoResourceFoundException {
+    public ResponseEntity<?> updateCopingSkillById(@PathVariable Long copingSkillId) throws NoResourceFoundException {
         CopingSkill copingSkill = copingSkillRepository.findById(copingSkillId).orElse(null);
         if (copingSkill == null) {
             String path = "/moonlit/copingskills/details/" + copingSkillId;
@@ -79,7 +79,7 @@ public class CopingSkillController {
     // Delete an existing coping skill from the database
     // HTTP DELTE @ http://localhost:8080/moonlit/copingskills/delete/12 (EX)
     @DeleteMapping(value="/delete/{copingSkillId}")
-    public ResponseEntity<?> deleteCopingSkill(@PathVariable int copingSkillId) throws NoResourceFoundException {
+    public ResponseEntity<?> deleteCopingSkill(@PathVariable Long copingSkillId) throws NoResourceFoundException {
         CopingSkill copingSkill = copingSkillRepository.findById(copingSkillId).orElse(null);
         if (copingSkill == null) {
             String path = "/moonlit/copingskills/delete/" + copingSkillId;
