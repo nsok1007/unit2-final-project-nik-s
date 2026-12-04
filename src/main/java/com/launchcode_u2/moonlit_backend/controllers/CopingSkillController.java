@@ -2,8 +2,11 @@ package com.launchcode_u2.moonlit_backend.controllers;
 
 import com.launchcode_u2.moonlit_backend.dtos.CopingSkillDTO;
 import com.launchcode_u2.moonlit_backend.models.CopingSkill;
+import com.launchcode_u2.moonlit_backend.models.User;
+import com.launchcode_u2.moonlit_backend.models.UserLibrary;
 import com.launchcode_u2.moonlit_backend.repositories.CopingSkillRepository;
-import org.apache.coyote.Response;
+import com.launchcode_u2.moonlit_backend.repositories.UserLibraryRepository;
+import com.launchcode_u2.moonlit_backend.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -12,6 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -20,6 +24,12 @@ public class CopingSkillController {
 
     @Autowired
     CopingSkillRepository copingSkillRepository;
+
+    @Autowired
+    UserRepository userRepository;
+
+    @Autowired
+    UserLibraryRepository userLibraryRepository;
 
     // Retrieve ALL coping skills from the database
     // HTTP GET @ http://localhost:8080/moonlit/copingskills
@@ -44,15 +54,14 @@ public class CopingSkillController {
 
     // Save new coping skill to the database
     // HTTP POST @ http://localhost:8080/moonlit/copingskills/add
-    @PostMapping(value="/add", consumes=MediaType.APPLICATION_JSON_VALUE, produces=MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> addNewCopingSkill(@RequestBody CopingSkillDTO copingSkillData ) { // @Valid apparently no longer in use
-        CopingSkill copingSkill = copingSkillRepository.findById(copingSkillData.getCopingSkillId()).orElse(null);
-
-        // Might need to include a List array here
-
-        CopingSkill copingSkill = new CopingSkill(copingSkillData.getTitle(), copingSkillData.getDescription(), copingSkillData.isMoonlitDefault());
+    @PostMapping(value="/add", consumes=MediaType.APPLICATION_JSON_VALUE, produces=MediaType.APPLICATION_JSON_VALUE) //double check if consumes=MediaType is required
+    public ResponseEntity<?> addNewCopingSkill(@RequestBody CopingSkillDTO copingSkillData) {
+        User user = userRepository.findById(copingSkillData.getUserId()).orElse(null);
+        CopingSkill copingSkill = new CopingSkill(copingSkillData.getTitle(), copingSkillData.getDescription(), false);
         copingSkillRepository.save(copingSkill);
-        return new ResponseEntity<>(copingSkill, HttpStatus.CREATED); // final version of this stage needs DTO for validation
+        UserLibrary userLibrary = new UserLibrary(user, copingSkill);
+        userLibraryRepository.save(userLibrary);
+        return new ResponseEntity<>(copingSkill, HttpStatus.CREATED);
     }
 
     // Update coping skill record in the database to REFLECT edits made on front-end
