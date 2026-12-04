@@ -1,5 +1,6 @@
 package com.launchcode_u2.moonlit_backend.models;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 @Entity
@@ -7,39 +8,45 @@ import jakarta.persistence.*;
 public class UserLibrary {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private int id;
 
-    private int usersId;
-    private int cskillsId;
+    @ManyToOne
+    @JsonManagedReference
+    @JoinColumn(name = "users_id") // foreign key in users_library
+    private User user; // private int usersId
+
+    @ManyToOne
+    @JoinColumn(name = "cskills_id")
+    private CopingSkill copingSkill; // private int cskillsId;
 
     public UserLibrary() {}
 
-    public UserLibrary(int cskillsId, int usersId) {
-        this.cskillsId = cskillsId;
-        this.usersId = usersId;
+    public UserLibrary(User user, CopingSkill copingSkill) {
+        this.user = user;
+        this.copingSkill = copingSkill;
     }
 
-    public Long getId() {
+    public int getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(int id) {
         this.id = id;
     }
 
-    public int getUsersId() {
-        return usersId;
+    public User getUser() {
+        return user;
     }
 
-    public void setUsersId(int usersId) {
-        this.usersId = usersId;
+    public void setUser(User user) {
+        this.user = user;
     }
 
-    public int getCskillsId() {
-        return cskillsId;
+    public CopingSkill getCopingSkill() {
+        return copingSkill;
     }
 
-    public void setCskillsId(int cskillsId) {
-        this.cskillsId = cskillsId;
+    public void setCopingSkill(CopingSkill copingSkill) {
+        this.copingSkill = copingSkill;
     }
 }
