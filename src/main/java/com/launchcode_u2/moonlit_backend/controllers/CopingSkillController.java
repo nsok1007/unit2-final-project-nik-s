@@ -75,13 +75,16 @@ public class CopingSkillController {
 
     // Update coping skill record in the database to REFLECT edits made on front-end
     // HTTP PUT @ http://localhost:8080/moonlit/copingskills/details/16 (EX)
-    @PutMapping(value="/details/{copingSkillId}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> updateCopingSkillById(@PathVariable Long copingSkillId) throws NoResourceFoundException {
+    @PutMapping(value="/details/{copingSkillId}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<CopingSkill> updateCopingSkillById(@PathVariable Long copingSkillId, @RequestBody CopingSkillDTO copingSkillData) throws NoResourceFoundException {
         CopingSkill copingSkill = copingSkillRepository.findById(copingSkillId).orElse(null);
         if (copingSkill == null) {
             String path = "/moonlit/copingskills/details/" + copingSkillId;
             throw new NoResourceFoundException(HttpMethod.PUT, path, path);
         } else {
+            copingSkill.setTitle(copingSkillData.getTitle());
+            copingSkill.setDescription(copingSkillData.getDescription());
+            copingSkillRepository.save(copingSkill);
             return new ResponseEntity<>(copingSkill, HttpStatus.OK);
         }
     }
@@ -89,7 +92,7 @@ public class CopingSkillController {
     // Delete an existing coping skill from the database
     // HTTP DELTE @ http://localhost:8080/moonlit/copingskills/delete/16 (EX)
     @DeleteMapping(value="/delete/{copingSkillId}")
-    public ResponseEntity<?> deleteCopingSkill(@PathVariable Long copingSkillId) throws NoResourceFoundException {
+    public ResponseEntity<CopingSkill> deleteCopingSkill(@PathVariable Long copingSkillId) throws NoResourceFoundException {
         CopingSkill copingSkill = copingSkillRepository.findById(copingSkillId).orElse(null);
         if (copingSkill == null) {
             String path = "/moonlit/copingskills/delete/" + copingSkillId;
