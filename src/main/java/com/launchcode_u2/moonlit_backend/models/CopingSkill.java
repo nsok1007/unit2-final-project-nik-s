@@ -19,7 +19,7 @@ public class CopingSkill {
 
     @OneToMany(mappedBy="copingSkill")
     @JsonBackReference
-    private final List<CopingSkill> userLibraries = new ArrayList<>(); // represents relationship via List where ArrayList is an implementation of the List
+    private final List<UserLibrary> userLibraries = new ArrayList<>(); // represents relationship via List where ArrayList is an implementation of the List
 
     @Column(columnDefinition = "boolean default false") // sets false automatically if the value is not provided
     private boolean moonlitDefault;

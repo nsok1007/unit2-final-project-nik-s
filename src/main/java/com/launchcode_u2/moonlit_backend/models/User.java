@@ -18,7 +18,7 @@ public class User {
 
     @OneToMany(mappedBy="user")
     @JsonBackReference
-    private final List<User> userLibraries = new ArrayList<>();
+    private final List<UserLibrary> userLibraries = new ArrayList<>();
 
     public User() {}
 
