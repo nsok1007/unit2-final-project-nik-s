@@ -28,7 +28,7 @@ public class UserController {
 
     // HTTP GET a specific user from the database via id: http://localhost:8080/moonlit/users/2 (EX)
     @GetMapping(value="/details/{userId}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> getUserById(@PathVariable int userId) throws NoResourceFoundException {
+    public ResponseEntity<?> getUserById(@PathVariable Long userId) throws NoResourceFoundException {
         User user = userRepository.findById(userId).orElse(null);
         if (user == null) {
             String path = "/moonlit/users/details" + userId;
