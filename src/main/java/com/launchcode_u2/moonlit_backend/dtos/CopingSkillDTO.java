@@ -3,9 +3,9 @@ package com.launchcode_u2.moonlit_backend.dtos;
 public class CopingSkillDTO {
     String title;
     String description;
-    int userId;
+    Long userId;
 
-    public CopingSkillDTO(String title, String description, int userId) {
+    public CopingSkillDTO(String title, String description, Long userId) {
         this.title = title;
         this.description = description;
         this.userId = userId;
@@ -27,11 +27,11 @@ public class CopingSkillDTO {
         this.description = description;
     }
 
-    public int getUserId() {
+    public Long getUserId() {
         return userId;
     }
 
-    public void setUserId(int userId) {
+    public void setUserId(Long userId) {
         this.userId = userId;
     }
 }
