@@ -1,7 +1,12 @@
 package com.launchcode_u2.moonlit_backend.controllers;
 
+import com.launchcode_u2.moonlit_backend.dtos.UserLibraryDTO;
+import com.launchcode_u2.moonlit_backend.models.CopingSkill;
+import com.launchcode_u2.moonlit_backend.models.User;
 import com.launchcode_u2.moonlit_backend.models.UserLibrary;
+import com.launchcode_u2.moonlit_backend.repositories.CopingSkillRepository;
 import com.launchcode_u2.moonlit_backend.repositories.UserLibraryRepository;
+import com.launchcode_u2.moonlit_backend.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -18,6 +23,12 @@ public class UserLibraryController {
 
     @Autowired
     UserLibraryRepository userLibraryRepository;
+
+    @Autowired
+    UserRepository userRepository;
+
+    @Autowired
+    CopingSkillRepository copingSkillRepository;
 
     // HTTP GET request to retrieve ALL UserLibraries from the DB
     // http://localhost:8080/moonlit/users/library
@@ -41,11 +52,13 @@ public class UserLibraryController {
 
     // HTTP POST request to save a new UserLibrary to the database
     // http://localhost:8080/moonlit/users/library/new
-    @PostMapping(value ="/new", produces = MediaType.APPLICATION_JSON_VALUE)
-    public String addNewUserLibrary(@RequestParam int cskillsId, int usersId) {
-        UserLibrary newUserLibrary = new UserLibrary(cskillsId, usersId);
-        userLibraryRepository.save(newUserLibrary);
-        return "New User Library created: " + newUserLibrary; // final version of this stage needs DTO for validation
+    @PostMapping(value ="/new", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE) //double check if consumes=MediaType is required
+    public ResponseEntity<?> addNewUserLibrary(@RequestBody UserLibraryDTO userLibraryData) {
+        User user = userRepository.findById(userLibraryData.getUsersId()).orElse(null);
+        CopingSkill copingSkill = copingSkillRepository.findById(userLibraryData.getCskillsId()).orElse(null);
+        UserLibrary userLibrary = new UserLibrary(user, copingSkill);
+        userLibraryRepository.save(userLibrary);
+        return new ResponseEntity<>(userLibrary, HttpStatus.CREATED);
     }
 
     // HTTP DELETE request to delete an existing UserLibrary from the database
