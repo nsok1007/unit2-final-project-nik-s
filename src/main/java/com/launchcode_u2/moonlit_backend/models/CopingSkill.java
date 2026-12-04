@@ -1,7 +1,9 @@
 package com.launchcode_u2.moonlit_backend.models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -15,8 +17,9 @@ public class CopingSkill {
     private String title;
     private String description;
 
-
-    private List<CopingSkill> copingSkills;
+    @OneToMany(mappedBy="copingSkill")
+    @JsonBackReference
+    private final List<CopingSkill> userLibraries = new ArrayList<>(); // represents relationship via List where ArrayList is an implementation of the List
 
     @Column(columnDefinition = "boolean default false") // sets false automatically if the value is not provided
     private boolean moonlitDefault;

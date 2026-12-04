@@ -1,8 +1,10 @@
 package com.launchcode_u2.moonlit_backend.models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
-import java.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "users")
@@ -13,6 +15,10 @@ public class User {
     private String username;
     private String email;
     private String firstName;
+
+    @OneToMany(mappedBy="user")
+    @JsonBackReference
+    private final List<User> userLibraries = new ArrayList<>();
 
     public User() {}
 
