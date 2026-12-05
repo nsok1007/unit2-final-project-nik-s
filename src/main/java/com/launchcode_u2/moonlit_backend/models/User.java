@@ -16,7 +16,7 @@ public class User {
     private String email;
     private String firstName;
 
-    @OneToMany(mappedBy="user")
+    @OneToMany(cascade=CascadeType.ALL, mappedBy ="user", orphanRemoval = true) // do same thing with associated UserLibrary object; if UserLibrary object is removed from list, delete from DB
     @JsonBackReference
     private final List<UserLibrary> userLibraries = new ArrayList<>();
 

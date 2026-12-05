@@ -19,7 +19,7 @@ public class CopingSkill {
     @Lob
     private String description;
 
-    @OneToMany(mappedBy="copingSkill")
+    @OneToMany(cascade=CascadeType.ALL, mappedBy="copingSkill", orphanRemoval = true)
     @JsonBackReference
     private final List<UserLibrary> userLibraries = new ArrayList<>(); // represents relationship via List where ArrayList is an implementation of the List
 
