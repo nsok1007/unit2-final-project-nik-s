@@ -50,9 +50,9 @@ public class UserLibraryController {
         }
     }
 
-    // HTTP POST request to save a new UserLibrary to the database
+    // HTTP POST request to save a default coping skill to a user's library (users_library) in the database
     // http://localhost:8080/moonlit/users/library/new
-    @PostMapping(value ="/new", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE) //double check if consumes=MediaType is required
+    @PostMapping(value ="/new", produces = MediaType.APPLICATION_JSON_VALUE) //double check if consumes=MediaType is required
     public ResponseEntity<?> addNewUserLibrary(@RequestBody UserLibraryDTO userLibraryData) {
         User user = userRepository.findById(userLibraryData.getUsersId()).orElse(null);
         CopingSkill copingSkill = copingSkillRepository.findById(userLibraryData.getCskillsId()).orElse(null);
@@ -60,6 +60,7 @@ public class UserLibraryController {
         userLibraryRepository.save(userLibrary);
         return new ResponseEntity<>(userLibrary, HttpStatus.CREATED);
     }
+
 
     // HTTP DELETE request to delete an existing UserLibrary from the database
     // http://localhost:8080/moonlit/users/library/delete/2 (EX)
