@@ -10,12 +10,12 @@ public class UserLibrary {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JsonManagedReference
     @JoinColumn(name = "users_id") // foreign key in users_library
     private User user; // private int usersId
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cskills_id")
     private CopingSkill copingSkill; // private int cskillsId;
 
