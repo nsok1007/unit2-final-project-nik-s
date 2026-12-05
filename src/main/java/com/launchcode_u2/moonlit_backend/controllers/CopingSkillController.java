@@ -98,6 +98,7 @@ public class CopingSkillController {
             String path = "/moonlit/copingskills/delete/" + copingSkillId;
             throw new NoResourceFoundException(HttpMethod.DELETE, path, path); // 404 not found
         } else {
+            userLibraryRepository.deleteById(copingSkillId);
             copingSkillRepository.deleteById(copingSkillId);
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         }
