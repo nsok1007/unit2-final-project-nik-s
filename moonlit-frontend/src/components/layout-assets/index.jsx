@@ -1,0 +1,13 @@
+import {default as Footer} from './footer/Footer';
+import {default as Header} from './header/Header';
+import {default as Burger} from './header/burger-menu/Burger';
+import {default as Disclaimer} from './Disclaimer';
+import {default as ReusableButton} from './ReusableButton';
+
+export {
+    Footer,
+    Header,
+    Burger,
+    Disclaimer,
+    ReusableButton,
+}

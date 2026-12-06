@@ -1,19 +1,26 @@
 import {useNavigate, Routes, Route} from 'react-router';
 import {useState, useEffect} from 'react';
-import Home from './components/pages/Home';
-import About from './components/pages/About';
-import Contact from './components/pages/Contact';
-import CopingSkills from './components/pages/CopingSkills';
-import UserLibrary from './components/pages/UserLibrary';
-import CopingSkillsDetails from './components/pages/CopingSkillDetails';
-import CustomToolForm from './components/pages/features/coping-tools/CustomToolForm';
-import EditCustomToolForm from './components/pages/features/coping-tools/EditCustomToolForm';
-import Header from './components/layout-assets/header/Header';
-import Footer from './components/layout-assets/footer/Footer';
-import Disclaimer from './components/layout-assets/Disclaimer';
-import ErrorMessage from './components/pages/ErrorMessage';
+import {
+    Footer,
+    Header,
+    Disclaimer,
+} from './components/layout-assets/index'
+import {
+    About,
+    Contact,
+    CopingSkillDetails,
+    CopingSkills,
+    ErrorMessage,
+    Home,
+    UserLibrary
+} from './components/pages/index';
+import {
+    CustomToolForm,
+    EditCustomToolForm,
+} from './components/pages/features/coping-tools/index'
 import './App.css'
 import './index.css'
+import { DataContext } from './context/DataContext';
 
 
 export default function App(){ 
@@ -66,6 +73,7 @@ export default function App(){
         };
 
     return(
+        <DataContext>
         <div className="container-wrapper">
             <Header />
             <div className="main-content">
@@ -80,7 +88,7 @@ export default function App(){
                     }
                 />
                 <Route path="/copingskills/:cskillId" element={
-                    <CopingSkillsDetails 
+                    <CopingSkillDetails 
                         favoriteTool={favoriteTool}
                         handleNavBack={handleNavEdit} />
                     } 
@@ -121,5 +129,7 @@ export default function App(){
             </div>
             <Footer />
         </div>
+        </DataContext>
+
     );
 };
