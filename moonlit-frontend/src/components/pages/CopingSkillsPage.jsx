@@ -1,0 +1,66 @@
+import {useState, use} from 'react';
+import {useNavigate, Link} from 'react-router';
+import ReusableButton from '../layout-assets/ReusableButton';
+import ReusableItem from './features/coping-tools/ReusableItem';
+import './pages.css';
+import { DataContext } from '../../context/DataContext';
+import { Loading } from '../layout-assets/index'
+
+const CopingSkillsPage = ({favoriteTool, handleFavoriteToolOnClick}) => { 
+    const {isLoading, allCopingSkills} = use(DataContext);
+
+    const [elementVisible] = useState(true) //set state for conditional rendering to HIDE new/added skills from showing on CopingSkills
+
+    const toCustomToolForm = useNavigate();
+
+    const handlePageRedirect = () => {
+        toCustomToolForm('/features/coping-tools/customtoolform');
+    };
+
+    if (isLoading) {
+        return <Loading />
+    } else {
+        let cskills = [...allCopingSkills].map(cskill => { // mockdata.map((cskill)) where .map() iterates over mockData and renders the destructured prop
+        return (
+            <ul>
+                <li>
+                    <Link key={cskill.id} to={`/copingskills/${cskill.id}` + cskill.id}>
+                    {cskill.title}
+                    </Link>
+                    <div className="button">
+                        <ReusableButton onClick={() => handleFavoriteToolOnClick(cskill)} text={"Add +"} style={{marginLeft: '10px', width: '50px', height: '20px', textAlign: 'center', justifyContent: 'center', borderRadius: '8px', border: 'none'}} /> <br></br>
+                    </div>
+                </li>  
+            </ul>
+        );
+    });
+    return(
+        <div>
+            <h1 className="header-title">Coping Skill</h1>
+            <h2 className="subtitle">Browse skills, create your own, and add them to your library!</h2>
+            <br></br>
+            {allCopingSkills.length ? (
+                <div className="cskillsdisplay">{cskills}</div>
+            ) : (
+                <p>
+                    No Coping Skills to display!
+                </p>
+            )}   
+            <div className="button" style={{textAlign: 'center', marginTop: '20px'}}>
+            <ReusableButton onClick={handlePageRedirect} text={"New Tool +"} style={{width: '95px', height: '35px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '8px', border: 'none'}}/> <br></br> 
+            </div>            
+            <div>
+                {!elementVisible && 
+                    <ul>
+                        {favoriteTool.map((cskill) => (
+                        <ReusableItem key={cskill.id} cskill={cskill} />
+                        ))}
+                    </ul>
+                };
+            </div>
+        </div>
+    );
+    }   
+}
+
+export default CopingSkillsPage;

@@ -3,6 +3,7 @@ import {default as Header} from './header/Header';
 import {default as Burger} from './header/burger-menu/Burger';
 import {default as Disclaimer} from './Disclaimer';
 import {default as ReusableButton} from './ReusableButton';
+import {default as Loading} from './Loading'
 
 export {
     Footer,
@@ -10,4 +11,5 @@ export {
     Burger,
     Disclaimer,
     ReusableButton,
+    Loading,
 }

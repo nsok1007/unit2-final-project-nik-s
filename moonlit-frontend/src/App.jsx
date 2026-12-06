@@ -9,7 +9,7 @@ import {
     About,
     Contact,
     CopingSkillDetails,
-    CopingSkills,
+    CopingSkillsPage,
     ErrorMessage,
     Home,
     UserLibrary
@@ -20,7 +20,7 @@ import {
 } from './components/pages/features/coping-tools/index'
 import './App.css'
 import './index.css'
-import { DataContext } from './context/DataContext';
+import { DataProvider } from './context/DataContext';
 
 
 export default function App(){ 
@@ -73,7 +73,7 @@ export default function App(){
         };
 
     return(
-        <DataContext>
+        <DataProvider>
         <div className="container-wrapper">
             <Header />
             <div className="main-content">
@@ -81,7 +81,7 @@ export default function App(){
                 <Route path="/" element={<Home />} /> {/*Default path is set to home */}
                 <Route path="/home" element={<Home />} />
                 <Route path="/copingskills" element={
-                    <CopingSkills 
+                    <CopingSkillsPage 
                         handleFavoriteToolOnClick={handleFavoriteToolOnClick} //passing functions and variables as props to child
                         handleNavBack={handleNavBack}
                         favoriteTool={favoriteTool} />
@@ -129,7 +129,7 @@ export default function App(){
             </div>
             <Footer />
         </div>
-        </DataContext>
+        </DataProvider>
 
     );
 };
