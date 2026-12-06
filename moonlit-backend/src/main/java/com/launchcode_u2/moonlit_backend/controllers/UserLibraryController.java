@@ -19,6 +19,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/moonlit/users/library")
+@CrossOrigin(origins = "http://localhost:5173")
 public class UserLibraryController {
 
     @Autowired
