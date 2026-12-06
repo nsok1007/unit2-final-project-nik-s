@@ -1,4 +1,4 @@
-export Default class User {
+export default class User {
     constructor(id, username, email, firstName) {
         this.id = id;
         this.username = username;

@@ -1,4 +1,4 @@
-export Default class UserLibrary {
+export default class UserLibrary {
     constructor(id,usersId,cskillsId) {
         this.id = id;
         this.usersId = usersId;
