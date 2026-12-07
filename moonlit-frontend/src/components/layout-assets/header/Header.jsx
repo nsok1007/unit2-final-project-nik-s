@@ -13,7 +13,7 @@ export default function Header() {
                     <NavLink to="./copingskills">Coping Skills</NavLink>
                     <NavLink to="./about">About</NavLink>
                     <NavLink to="./contact">Contact</NavLink>
-                    <NavLink to="./userlibrary">User Library</NavLink>
+                    <NavLink to="./userprofile">User</NavLink>
                 </div>
                 <div className="burger-section">
                     <Burger/>

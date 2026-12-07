@@ -12,7 +12,7 @@ import {
     CopingSkillsPage,
     ErrorMessage,
     Home,
-    UserLibrary
+    UserProfile,
 } from './components/pages/index';
 import {
     CustomToolForm,
@@ -54,7 +54,7 @@ export default function App(){
         };
 
         const handleNavBack = () => {
-        navigate('../userlibrary');
+        navigate('../userprofile');
         };
     
         const handleNavCopingSkills = () => {
@@ -108,8 +108,8 @@ export default function App(){
                         handleNavEdit={handleNavEdit} />
                     }
                 />
-                <Route path="/userlibrary" element={
-                    <UserLibrary
+                <Route path="/userprofile" element={
+                    <UserProfile
                         favoriteTool={favoriteTool}
                         handleOnDelete={handleOnDelete} //nameOfProperty={nameOfProperty}
                         handleNavEdit={handleNavEdit}
