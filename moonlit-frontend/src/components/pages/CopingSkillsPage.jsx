@@ -6,7 +6,7 @@ import './pages.css';
 import { DataContext } from '../../context/DataContext';
 import { Loading } from '../layout-assets/index'
 
-const CopingSkillsPage = ({favoriteTool, handleFavoriteToolOnClick}) => { 
+const CopingSkillsPage = ({handleFavoriteToolOnClick}) => { 
     const {isLoading, allCopingSkills} = use(DataContext);
 
     const [elementVisible] = useState(true) //set state for conditional rendering to HIDE new/added skills from showing on CopingSkills
@@ -52,7 +52,7 @@ const CopingSkillsPage = ({favoriteTool, handleFavoriteToolOnClick}) => {
             <div>
                 {!elementVisible && 
                     <ul>
-                        {favoriteTool.map((cskill) => (
+                        {[...allCopingSkills].map((cskill) => (
                         <ReusableItem key={cskill.id} cskill={cskill} />
                         ))}
                     </ul>
