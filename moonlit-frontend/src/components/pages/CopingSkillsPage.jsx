@@ -20,11 +20,11 @@ const CopingSkillsPage = ({handleFavoriteToolOnClick}) => {
     if (isLoading) {
         return <Loading />
     } else {
-        let cskills = [...allCopingSkills].map(cskill => { // mockdata.map((cskill)) where .map() iterates over mockData and renders the destructured prop
-        return (
-            <ul>
+        let cskills = [...allCopingSkills].map(cskill => { // .map() iterates over allCopingSkills from DataContext and renders the destructured prop
+        return ( // prop key must go in direct child element from .map)
+            <ul key={cskill.id}> 
                 <li>
-                    <Link key={cskill.id} to={`/copingskills/${cskill.id}`}>
+                    <Link to={'/copingskills/' + cskill.id}> 
                     {cskill.title}
                     </Link>
                     <div className="button">
