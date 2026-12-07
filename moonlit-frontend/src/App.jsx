@@ -83,8 +83,7 @@ export default function App(){
                 <Route path="/copingskills" element={
                     <CopingSkillsPage 
                         handleFavoriteToolOnClick={handleFavoriteToolOnClick} //passing functions and variables as props to child
-                        handleNavBack={handleNavBack}
-                        favoriteTool={favoriteTool} />
+                        handleNavBack={handleNavBack} />
                     }
                 />
                 <Route path="/copingskills/:cskillId" element={
