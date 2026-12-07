@@ -89,7 +89,6 @@ export default function App(){
                 />
                 <Route path="/copingskills/:cskillId" element={
                     <CopingSkillDetailsPage 
-                        favoriteTool={favoriteTool}
                         handleNavBack={handleNavEdit} />
                     } 
                 />

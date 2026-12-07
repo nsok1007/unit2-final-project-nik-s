@@ -6,7 +6,7 @@ import ErrorMessage from './ErrorMessage';
 import {Loading} from '../layout-assets/index'
 import './pages.css'
 
-const CopingSkillsDetailsPage = ({favoriteTool}) => {  
+const CopingSkillsDetailsPage = () => {  
     const{isLoading, allCopingSkills} = use(DataContext);
     const{cskillId} = useParams(); 
 
@@ -18,8 +18,8 @@ const CopingSkillsDetailsPage = ({favoriteTool}) => {
     if (isLoading){
         return <Loading/>
     } else {
-        const userFavoritesAll = [...allCopingSkills].concat(favoriteTool) //joins mockData w/ user-generated array 'favoriteTool'
-        const cskill = userFavoritesAll.find((cskill) => cskill.id == cskillId)  //Inside mockData, find the object and see if the property is equal to the URL parameter
+        const copingSkillDetail = [...allCopingSkills] 
+        const cskill = copingSkillDetail.find((cskill) => cskill.id == cskillId)  //Inside API, find the object and see if the property is equal to the URL parameter
 
     if (!cskill) {
         return (
