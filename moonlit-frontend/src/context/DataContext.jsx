@@ -70,7 +70,7 @@ export const DataProvider = ({ children }) => {
     };
 
     const fetchUserLibraries = async () => {
-        const userlibraries = [];
+        const userLibraries = [];
 
         try {
             const response = await fetch('http://localhost:8080/moonlit/users/library');
@@ -79,20 +79,35 @@ export const DataProvider = ({ children }) => {
                 const errorMessage = await response.json();
                 throw new Error(errorMessage.message || `ERROR: ${response.status}`);
             }
-
+            
             const getData = await response.json();
 
             console.log('JSON', getData);
 
             getData.forEach(userLibrary => {
-                let newUserLibrary = new UserLibrary(userLibrary.usersId, userLibrary.cskillsId);
-                userlibraries.push(newUserLibrary);
-            })
-            console.log('userLibraries', userlibraries);
+                let copingSkill = new CopingSkill(
+                    userLibrary.copingSkill.id,
+                    userLibrary.copingSkill.title,
+                    userLibrary.copingSkill.description,
+                    userLibrary.copingSkill.moonlitDefault,
+                );
+                let user = new User(
+                    userLibrary.user.id,
+                    userLibrary.user.username,
+                    userLibrary.user.email,
+                    userLibrary.user.firstName,
+                );
+                let newUserLibrary = new UserLibrary(
+                    copingSkill,
+                    user
+                );
+                userLibraries.push(newUserLibrary);
+            });
+              console.log('userLibraries', userLibraries);
         } catch (error) {
             console.error(error.message);
         } finally {
-            setAllUserLibraries(userlibraries);
+            setAllUserLibraries(userLibraries);
         }
     };
 
