@@ -24,7 +24,7 @@ const CopingSkillsPage = ({favoriteTool, handleFavoriteToolOnClick}) => {
         return (
             <ul>
                 <li>
-                    <Link key={cskill.id} to={`/copingskills/${cskill.id}` + cskill.id}>
+                    <Link key={cskill.id} to={`/copingskills/${cskill.id}`}>
                     {cskill.title}
                     </Link>
                     <div className="button">

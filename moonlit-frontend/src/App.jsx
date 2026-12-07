@@ -8,7 +8,7 @@ import {
 import {
     About,
     Contact,
-    CopingSkillDetails,
+    CopingSkillDetailsPage,
     CopingSkillsPage,
     ErrorMessage,
     Home,
@@ -88,7 +88,7 @@ export default function App(){
                     }
                 />
                 <Route path="/copingskills/:cskillId" element={
-                    <CopingSkillDetails 
+                    <CopingSkillDetailsPage 
                         favoriteTool={favoriteTool}
                         handleNavBack={handleNavEdit} />
                     } 

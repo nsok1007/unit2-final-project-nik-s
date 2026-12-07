@@ -1,18 +1,25 @@
+import {use} from 'react';
 import {useParams, useNavigate} from 'react-router';
-import mockData from '../pages/features/coping-tools/mockData.json';
-import ReusableButton from '../../components/layout-assets/ReusableButton'
-import ErrorMessage from '../../components/pages/ErrorMessage';
+import {DataContext} from '../../context/DataContext'
+import ReusableButton from '../layout-assets/ReusableButton'
+import ErrorMessage from './ErrorMessage';
+import {Loading} from '../layout-assets/index'
 import './pages.css'
 
-export default function CopingSkillsDetails({favoriteTool}){  
+const CopingSkillsDetailsPage = ({favoriteTool}) => {  
+    const{isLoading, allCopingSkills} = use(DataContext);
     const{cskillId} = useParams(); 
-    const userFavoritesAll = mockData.concat(favoriteTool) //joins mockData w/ user-generated array 'favoriteTool'
-    const cskill = userFavoritesAll.find((cskill) => cskill.id === cskillId);  //Inside mockData, find the object and see if the property is equal to the URL parameter
 
     const toCopingSkills = useNavigate();
     const handleNavBack = () => {
         toCopingSkills('../copingskills');
     };
+
+    if (isLoading){
+        return <Loading/>
+    } else {
+        const userFavoritesAll = [...allCopingSkills].concat(favoriteTool) //joins mockData w/ user-generated array 'favoriteTool'
+        const cskill = userFavoritesAll.find((cskill) => cskill.id == cskillId)  //Inside mockData, find the object and see if the property is equal to the URL parameter
 
     if (!cskill) {
         return (
@@ -24,7 +31,7 @@ export default function CopingSkillsDetails({favoriteTool}){
             return(
                 <div>
                     <h1 className="header-title">Coping Skill Details</h1>
-                    <p className="detail-name"><strong>Name:</strong> {cskill.name}</p>
+                    <p className="detail-name"><strong>Title:</strong> {cskill.title}</p>
                     <p className="detail-description"><strong>Description:</strong> {cskill.description}</p> <br></br>
                     <div className="button">
                         <ReusableButton onClick={handleNavBack} text={"Back"} style={{marginTop: "10px", marginLeft: "50px", width: "70px", height: "25px", textAlign: "center", alignContent: "center", justifyContent: "center", borderRadius: "8px", border: "none"}} />
@@ -33,4 +40,7 @@ export default function CopingSkillsDetails({favoriteTool}){
         )  
         }
     }
+}
+
+export default CopingSkillsDetailsPage;
 
