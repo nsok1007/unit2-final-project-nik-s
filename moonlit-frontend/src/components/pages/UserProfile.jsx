@@ -10,7 +10,7 @@ const UserProfile = ({handleOnDelete, handleNavEdit}) => {
     if (isLoading){
         return <Loading />
     } else {
-        let userLibrary = [...allUserLibraries].filter(userLibrary => userLibrary.user.id === 7)
+        let userLibrary = [...allUserLibraries].filter(userLibrary => userLibrary.user.id === 1)
         let favCskills = userLibrary.map(userLibrary => {
             return (
             <div key={userLibrary.copingSkill.title}>
