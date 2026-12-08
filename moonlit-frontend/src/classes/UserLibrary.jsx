@@ -1,7 +1,7 @@
 export default class UserLibrary {
-    constructor(id,usersId,cskillsId) {
+    constructor(id,copingSkill,user) {
         this.id = id;
-        this.usersId = usersId;
-        this.cskillsId = cskillsId;
+        this.copingSkill = copingSkill;
+        this.user = user;
     }
 }

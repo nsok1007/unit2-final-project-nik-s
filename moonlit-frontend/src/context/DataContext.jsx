@@ -23,7 +23,6 @@ export const DataProvider = ({ children }) => {
 
             const getData = await response.json();
 
-            console.log('JSON', getData);
 
             getData.forEach(copingSkill => {
             let newCopingSkill = new CopingSkill(
@@ -55,8 +54,6 @@ export const DataProvider = ({ children }) => {
 
             const getData = await response.json();
 
-            console.log('JSON', getData);
-
             getData.forEach(user => {
                 let newUser = new User(user.id, user.username, user.email, user.firstName);
                 users.push(newUser);
@@ -79,10 +76,7 @@ export const DataProvider = ({ children }) => {
                 const errorMessage = await response.json();
                 throw new Error(errorMessage.message || `ERROR: ${response.status}`);
             }
-            
             const getData = await response.json();
-
-            console.log('JSON', getData);
 
             getData.forEach(userLibrary => {
                 let copingSkill = new CopingSkill(
@@ -98,6 +92,7 @@ export const DataProvider = ({ children }) => {
                     userLibrary.user.firstName,
                 );
                 let newUserLibrary = new UserLibrary(
+                    userLibrary.id,
                     copingSkill,
                     user
                 );
