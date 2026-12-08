@@ -20,7 +20,9 @@ const CopingSkillsPage = ({handleFavoriteToolOnClick}) => {
     if (isLoading) {
         return <Loading />
     } else {
-        let cskills = [...allCopingSkills].map(cskill => { // .map() iterates over allCopingSkills from DataContext and renders the destructured prop
+        let cskills = [...allCopingSkills]
+        .filter(cskills => cskills.moonlitDefault == true)
+        .map(cskill => { // .map() iterates over allCopingSkills from DataContext and renders the destructured prop
         return ( // prop key must go in direct child element from .map)
             <ul key={cskill.id}> 
                 <li>
