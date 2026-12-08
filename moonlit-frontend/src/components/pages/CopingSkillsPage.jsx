@@ -7,14 +7,38 @@ import { DataContext } from '../../context/DataContext';
 import { Loading } from '../layout-assets/index'
 
 const CopingSkillsPage = ({handleFavoriteToolOnClick}) => { 
-    const {isLoading, allCopingSkills} = use(DataContext);
+    const {isLoading, allCopingSkills, fetchUserLibraries} = use(DataContext);
 
     const [elementVisible] = useState(true) //set state for conditional rendering to HIDE new/added skills from showing on CopingSkills
 
     const toCustomToolForm = useNavigate();
+    const toUserProfile = useNavigate();
 
     const handlePageRedirect = () => {
         toCustomToolForm('/features/coping-tools/customtoolform');
+    };
+
+     const saveDefaultSkill = async newUserLibraryDTO => {
+            try {
+            const response = await fetch('http://localhost:8080/moonlit/users/library/new', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(newUserLibraryDTO),
+            });
+            if (!response.ok) {
+                const errorMessage = await response.json(); // unpackages json
+                throw new Error(errorMessage.message || `ERROR: ${response.status}`);
+            } else {
+                fetchUserLibraries();
+                toUserProfile('/userprofile')
+            }  
+            } catch (error) {
+                console.error(error.message);
+            } finally {
+                 // conditional message TBD
+        }
     };
 
     if (isLoading) {
