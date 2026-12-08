@@ -31,21 +31,6 @@ export default function App(){
         localStorage.setItem(`favoriteTool`, JSON.stringify(favoriteTool));
     }, [favoriteTool]);
 
-    const handleFavoriteToolOnClick = (cskill) => { //appends added cskill to the new array of favoriteTool
-
-        //for loop to scan existing list for duplicate id before saving
-        for (const tool of favoriteTool) {
-            if (tool.name == cskill.name && tool.id == cskill.id) {
-                console.error(`Coping skill was already added.`);
-                return 
-            }
-        }
-
-        // Don't save if tool.name matches incoming cskill.name (likewise for id)
-        setFavoriteTool([
-            ...favoriteTool, cskill
-        ]);
-    }
 
     const navigate = useNavigate(); //redirect users from page A to 'URL'
     
@@ -82,7 +67,6 @@ export default function App(){
                 <Route path="/home" element={<Home />} />
                 <Route path="/copingskills" element={
                     <CopingSkillsPage 
-                        handleFavoriteToolOnClick={handleFavoriteToolOnClick} //passing functions and variables as props to child
                         handleNavBack={handleNavBack} />
                     }
                 />
@@ -109,7 +93,7 @@ export default function App(){
                 <Route path="/userprofile" element={
                     <UserProfile
                         favoriteTool={favoriteTool}
-                        handleOnDelete={handleOnDelete} //nameOfProperty={nameOfProperty}
+                        handleOnDelete={handleOnDelete} //passing functions and variables as props to child //nameOfProperty={nameOfProperty}
                         handleNavEdit={handleNavEdit}
                         setFavoriteTool={setFavoriteTool} />
                     }
@@ -131,3 +115,4 @@ export default function App(){
 
     );
 };
+

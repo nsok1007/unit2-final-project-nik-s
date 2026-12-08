@@ -6,8 +6,8 @@ import './pages.css';
 import { DataContext } from '../../context/DataContext';
 import { Loading } from '../layout-assets/index'
 
-const CopingSkillsPage = ({handleFavoriteToolOnClick}) => { 
-    const {isLoading, allCopingSkills, fetchUserLibraries} = use(DataContext);
+const CopingSkillsPage = () => { 
+    const {isLoading, allCopingSkills, allUserLibraries,fetchUserLibraries} = use(DataContext);
 
     const [elementVisible] = useState(true) //set state for conditional rendering to HIDE new/added skills from showing on CopingSkills
 
@@ -41,6 +41,15 @@ const CopingSkillsPage = ({handleFavoriteToolOnClick}) => {
         }
     };
 
+    const handleAddSkillOnClick = (cskill) => {
+        for (const userLibrary of allUserLibraries) {
+            if (userLibrary.copingSkill.id == cskill.id && userLibrary.user.id == 1 ) {
+                console.error(`Coping skill has already been added.`); 
+                return
+            } 
+        }
+    }
+
     if (isLoading) {
         return <Loading />
     } else {
@@ -54,7 +63,7 @@ const CopingSkillsPage = ({handleFavoriteToolOnClick}) => {
                     {cskill.title}
                     </Link>
                     <div className="button">
-                        <ReusableButton onClick={() => handleFavoriteToolOnClick(cskill)} text={"Add +"} style={{marginLeft: '10px', width: '50px', height: '20px', textAlign: 'center', justifyContent: 'center', borderRadius: '8px', border: 'none'}} /> <br></br>
+                        <ReusableButton onClick={() => handleAddSkillOnClick(cskill)} text={"Add +"} style={{marginLeft: '10px', width: '50px', height: '20px', textAlign: 'center', justifyContent: 'center', borderRadius: '8px', border: 'none'}} /> <br></br>
                     </div>
                 </li>  
             </ul>
