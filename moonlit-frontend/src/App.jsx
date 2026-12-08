@@ -15,7 +15,7 @@ import {
     UserProfile,
 } from './components/pages/index';
 import {
-    CustomToolForm,
+    CustomSkillAddForm,
     EditCustomToolForm,
 } from './components/pages/features/coping-tools/index'
 import './App.css'
@@ -75,9 +75,8 @@ export default function App(){
                         handleNavBack={handleNavEdit} />
                     } 
                 />
-                <Route path="/features/coping-tools/customtoolform" element={
-                    <CustomToolForm 
-                        favoriteTool={favoriteTool} 
+                <Route path="/features/coping-tools/customskilladdform" element={
+                    <CustomSkillAddForm 
                         setFavoriteTool={setFavoriteTool} 
                         handleNavCopingSkills={handleNavCopingSkills}/>
                     }

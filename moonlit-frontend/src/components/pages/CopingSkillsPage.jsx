@@ -16,7 +16,7 @@ const CopingSkillsPage = () => {
     const toUserProfile = useNavigate();
 
     const handlePageRedirect = () => {
-        toCustomToolForm('/features/coping-tools/customtoolform');
+        toCustomToolForm('/features/coping-tools/customskilladdform');
     };
 
      const saveDefaultSkill = async newUserLibraryDTO => {

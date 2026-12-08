@@ -1,9 +1,9 @@
-import { default as CustomToolForm } from './CustomToolForm';
+import { default as CustomSkillAddForm } from './CustomSkillAddForm';
 import { default as EditCustomToolForm } from './EditCustomToolForm';
 import { default as ReusableItem } from './ReusableItem';
 
 export {
-    CustomToolForm,
+    CustomSkillAddForm,
     EditCustomToolForm,
     ReusableItem,
 }

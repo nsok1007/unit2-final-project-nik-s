@@ -3,8 +3,8 @@
 
 export default class UserLibraryDTO {
     constructor(usersId, cskillsId) {
-        this.usersId = usersId; // Long
-        this.cskillsId = cskillsId; // Long
+        this.usersId = usersId; // Long from CopingSkillDTO–Java
+        this.cskillsId = cskillsId; // Long from UserLibraryDTO–Java
     }
 
     isValid() {

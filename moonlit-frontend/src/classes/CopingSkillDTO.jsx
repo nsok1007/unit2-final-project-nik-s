@@ -1,8 +1,11 @@
 export default class CopingSkillDTO {
-    constructor(id, title, description, moonlitDefault) {
-    this.id = id; // Long
+    constructor(title, description, userId) {
     this.title = title; // String
     this.description = description; // String 
-    this.moonlitDefault = moonlitDefault; // boolean
+    this.userId = userId; // Long
+    }
+
+    isValid() {
+        return this.title && this.description && this.userId;
     }
 }
