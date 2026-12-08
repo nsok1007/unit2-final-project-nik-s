@@ -10,10 +10,15 @@ const CopingSkillsDetailsPage = () => {
     const{isLoading, allCopingSkills} = use(DataContext);
     const{cskillId} = useParams(); 
 
-    const toCopingSkills = useNavigate();
+    const toCopingSkills = useNavigate(); // CopingSkill/public --> CopingSkill
     const handleNavBack = () => {
         toCopingSkills('../copingskills');
     };
+    
+    // const toUserProfile = useNavigate(); // UserProfile/custom --> UserProfile
+    // const handleUserNavBack = () => {
+    //     toUserProfile('./UserProfile.jsx')
+    // }
 
     if (isLoading){
         return <Loading/>

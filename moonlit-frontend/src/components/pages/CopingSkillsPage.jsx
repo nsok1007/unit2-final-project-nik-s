@@ -12,11 +12,11 @@ const CopingSkillsPage = () => {
 
     const [elementVisible] = useState(true) //set state for conditional rendering to HIDE added skills from showing on CopingSkills
 
-    const toCustomToolForm = useNavigate();
+    const toCreateCustomSkillForm = useNavigate();
     const toUserProfile = useNavigate();
 
     const handlePageRedirect = () => {
-        toCustomToolForm('/features/coping-tools/customskilladdform');
+        toCreateCustomSkillForm('/features/coping-tools/customskilladdform');
     };
 
      const saveDefaultSkill = async newUserLibraryDTO => {
