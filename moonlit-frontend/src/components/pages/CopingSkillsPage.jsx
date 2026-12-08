@@ -5,6 +5,7 @@ import ReusableItem from './features/coping-tools/ReusableItem';
 import './pages.css';
 import { DataContext } from '../../context/DataContext';
 import { Loading } from '../layout-assets/index'
+import {UserLibraryDTO} from '../../classes/index'
 
 const CopingSkillsPage = () => { 
     const {isLoading, allCopingSkills, allUserLibraries,fetchUserLibraries} = use(DataContext);
@@ -46,9 +47,15 @@ const CopingSkillsPage = () => {
             if (userLibrary.copingSkill.id == cskill.id && userLibrary.user.id == 1 ) {
                 console.error(`Coping skill has already been added.`); 
                 return
-            } 
+            }   
         }
-    }
+        const userLibraryDTO = new UserLibraryDTO(1, cskill.id);
+        if(!userLibraryDTO.isValid()) {
+            // error logic goes here
+        } else {
+            saveDefaultSkill(userLibraryDTO);
+        } 
+}
 
     if (isLoading) {
         return <Loading />

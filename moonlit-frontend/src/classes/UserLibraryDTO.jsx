@@ -2,13 +2,12 @@
 /* POST request to add a CUSTOM coping skill to UserProfile --> REMOVE FROM COPINGSKILL PAGE*/
 
 export default class UserLibraryDTO {
-    constructor(id, copingSkill, user) {
-        this.id = id;
-        this.copingSkill = copingSkill; // cskillId
-        this.user = user; // userId
+    constructor(usersId, cskillsId) {
+        this.usersId = usersId; // Long
+        this.cskillsId = cskillsId; // Long
     }
 
     isValid() {
-        return this.id && this.copingSkill && this.user;
+        return this.usersId && this.cskillsId;
     }
 }
