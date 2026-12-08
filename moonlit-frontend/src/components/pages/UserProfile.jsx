@@ -10,7 +10,7 @@ const UserProfile = ({handleOnDelete, handleNavEdit}) => {
     if (isLoading){
         return <Loading />
     } else {
-        let userLibrary = [...allUserLibraries].filter(userLibrary => userLibrary.user.id === 1)
+        let userLibrary = [...allUserLibraries].filter(userLibrary => userLibrary.user.id === 7)
         let favCskills = userLibrary.map(userLibrary => {
             return (
             <div key={userLibrary.copingSkill.title}>
@@ -28,10 +28,9 @@ const UserProfile = ({handleOnDelete, handleNavEdit}) => {
         <h2 className="subtitle">My Skills</h2>
         <br></br>
         <section>
-           <div>{favCskills}</div>
-        {/* <p>
-            Favorite a skill to populate me...
-        </p> */}
+            <div>
+                { (userLibrary.length && favCskills.length > 0) ? <div>{favCskills}</div> : <div><p>Favorited coping skills will show up here!</p></div>}
+            </div>
         </section>
     </div>
     )
