@@ -9,7 +9,7 @@ import { Loading } from '../layout-assets/index'
 const CopingSkillsPage = () => { 
     const {isLoading, allCopingSkills, allUserLibraries,fetchUserLibraries} = use(DataContext);
 
-    const [elementVisible] = useState(true) //set state for conditional rendering to HIDE new/added skills from showing on CopingSkills
+    const [elementVisible] = useState(true) //set state for conditional rendering to HIDE added skills from showing on CopingSkills
 
     const toCustomToolForm = useNavigate();
     const toUserProfile = useNavigate();
@@ -38,7 +38,7 @@ const CopingSkillsPage = () => {
                 console.error(error.message);
             } finally {
                  // conditional message TBD
-        }
+            }
     };
 
     const handleAddSkillOnClick = (cskill) => {
