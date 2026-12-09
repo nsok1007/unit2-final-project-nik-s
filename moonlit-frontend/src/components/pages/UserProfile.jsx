@@ -4,12 +4,39 @@ import ReusableItem from './features/coping-tools/ReusableItem'
 import ReusableButton from '../layout-assets/ReusableButton'
 import {Loading} from '../layout-assets/index'
 
-const UserProfile = ({handleOnDelete, handleNavEdit}) => {
-    const{isLoading, allUserLibraries} = use(DataContext);
+const UserProfile = ({handleNavEdit}) => {
+    const{isLoading, allUserLibraries, fetchCopingSkills} = use(DataContext);
 
     if (isLoading){
         return <Loading />
     } else {
+        const removeCskillFromLib = async id => {
+            try {
+                const response = await fetch(`http://localhost:8080/moonlit/users/library/delete/${id}`, {
+                    method: 'DELETE',
+                },
+                );
+                if (!response.ok) {
+                    const errorMessage = await response.json();
+                    throw new Error(errorMessage.message || `Error: ${response.status}`);
+                } else {
+                    fetchCopingSkills();
+                }
+            } catch (error) {
+                console.error(error.message);
+            } finally {
+                // conditional message TBD
+            }
+        }
+        const handleOnDelete = id => {
+            console.log(id);
+            let updateUserProfile = [...allUserLibraries].find(userLibrary => userLibrary.copingSkill.id == id);
+             console.log(updateUserProfile);
+            if(updateUserProfile) {
+                removeCskillFromLib(updateUserProfile.id);  // where id stands in for usersId in @DeleteMapping
+
+            }
+        }
         let userLibrary = [...allUserLibraries].filter(userLibrary => userLibrary.user.id === 1)
         let favCskills = userLibrary.map(userLibrary => {
             return (
@@ -17,7 +44,7 @@ const UserProfile = ({handleOnDelete, handleNavEdit}) => {
                  <ReusableItem cskill={userLibrary.copingSkill} />
                 <div className="button" style={{display: 'flex', justifyContent: 'center', textAlign: 'center', marginTop: '5px', marginBottom: '10px', gap: '5px'}}>
                 <ReusableButton onClick={() => handleNavEdit(userLibrary.copingSkill.id)} text={"Edit"}  style={{marginTop: "10px", width: "50px", height: "20px", textAlign: "center", alignContent: "center", justifyContent: "center", borderRadius: "8px", border: "none"}} />
-                <ReusableButton onClick={() => handleOnDelete(userLibrary.copingSkill.title)} text={"Delete"} style={{marginTop: "10px", width: "50px", height: "20px", textAlign: "center", alignContent: "center", justifyContent: "center", borderRadius: "8px", border: "none"}} />
+                <ReusableButton onClick={() => handleOnDelete(userLibrary.copingSkill.id)} text={"Delete"} style={{marginTop: "10px", width: "50px", height: "20px", textAlign: "center", alignContent: "center", justifyContent: "center", borderRadius: "8px", border: "none"}} />
             </div>
         </div>
         );
