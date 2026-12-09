@@ -69,11 +69,6 @@ const UserProfile = ({handleNavEdit}) => {
                 handleOnDelete(copingSkill.id);
                 handleDeleteDatabase(copingSkill.id);
             }
-            return (
-            <div>
-                <ReusableButton onClick={() => handleDelete(copingSkill.id)} text={"Delete"} style={{marginTop: "10px", width: "50px", height: "20px", textAlign: "center", alignContent: "center", justifyContent: "center", borderRadius: "8px", border: "none"}} />
-            </div>
-            )
         }
         let userLibrary = [...allUserLibraries].filter(userLibrary => userLibrary.user.id === 1)
         let favCskills = userLibrary.map(userLibrary => {
