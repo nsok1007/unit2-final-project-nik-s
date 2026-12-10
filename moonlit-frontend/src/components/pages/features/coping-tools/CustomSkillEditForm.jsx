@@ -1,36 +1,44 @@
-import {useState, use} from 'react';
+import {useState, useEffect, use} from 'react';
 import {useParams} from 'react-router';
 import ReusableButton from '../../../layout-assets/ReusableButton';
 import { DataContext } from '../../../../context/DataContext';
 import { Loading } from '../../../layout-assets/index'
-import {UserLibraryDTO} from '../../../../classes/index'
+import {CopingSkillDTO} from '../../../../classes/index'
 
 const CustomSkillEditForm = ({handleNavBack}) => {
     const {cskillId} = useParams();
-    const {isLoading, allCopingSkills } = use(DataContext);
+    const {allCopingSkills} = use(DataContext);
+    const[isLoading, setIsLoading] = useState(true);
     const [editedCustomSkill, setEditedCustomSkill] = useState({title: "", description: "", id: ""}); 
 
+    useEffect(() => {
+        if(allCopingSkills !== null) {
+            const existingCopingSkillDetail = [...allCopingSkills].find((copingSkill) => copingSkill.id == cskillId) // //Inside API, find the object and see if the property is equal to the URL parameter
+            let prevFormStateData = existingCopingSkillDetail; // can omit but helpful to understand code block (DELETE & refactor prior to submission)
+            console.log(prevFormStateData); // delete prior to submission
+            
+            setIsLoading(false);
+            setEditedCustomSkill(prevFormStateData); 
+        }
+    },[allCopingSkills,cskillId])
     
     if (isLoading) {
         return <Loading />
     } else {
-        const copingSkillDetail = [...allCopingSkills] 
-        const cskill = copingSkillDetail.find((cskill) => cskill.id == cskillId)
-         console.log(cskill);
-        const EditCustomSkillDetails = async id => {
+        const EditCustomSkillDetails = async (newCopingSkillDTO, cskillsId) => { // .../${id} == .../${cskillId} (just visually different)
             try {
-                const response = await fetch(`http://localhost:8080/moonlit/copingskills/details/${id}`, {
+                const response = await fetch(`http://localhost:8080/moonlit/copingskills/details/${cskillId}`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
                     },
-                    body: JSON.stringify(UserLibraryDTO),
+                    body: JSON.stringify(newCopingSkillDTO, cskillId),
                 });
                 if (!response.ok) {
                 const errorMessage = await response.json(); // unpackages json
                 throw new Error(errorMessage.message || `Error: ${response.status}`);
                 } else {
-                    setEditedCustomSkill(cskill)
+                    setEditedCustomSkill(newCopingSkillDTO, cskillsId) // originally cskillsId (from useParams)
                 }
             } catch (error) {
                 console.error(error.message);
@@ -51,11 +59,15 @@ const CustomSkillEditForm = ({handleNavBack}) => {
 
         const handleEditSubmission = event => {
             event.preventDefault();
-            const userLibraryDTO = userLibraryDTO(editedCustomSkill.title, editedCustomSkill.description,1);
-            if (userLibraryDTO.isValid()) {
-                EditCustomSkillDetails(userLibraryDTO);
+            const newCopingSkillDTO = new CopingSkillDTO(editedCustomSkill.title, editedCustomSkill.description,1);
+            console.log(newCopingSkillDTO); // title=title, description=description, userId=1
+            console.log(newCopingSkillDTO.isValid()); // 1
+            console.log(editedCustomSkill); //id is found using 'userId' so edit copingSkillDTO itself...
+            if (newCopingSkillDTO.isValid()) {
+                EditCustomSkillDetails(newCopingSkillDTO, cskillId); // copingSkillsId String != Long (required)
             } else console.error(`Invalid coping skill. Please provide a name and description.`); 
         }
+        
     return(
         <div className="edit-custom-form">
             <form onSubmit={handleEditSubmission}>
