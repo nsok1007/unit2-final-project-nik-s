@@ -1,7 +1,6 @@
-import {useState, use} from 'react';
+import {use} from 'react';
 import {useNavigate, Link} from 'react-router';
 import ReusableButton from '../layout-assets/ReusableButton';
-import ReusableItem from './features/coping-tools/ReusableItem';
 import './pages.css';
 import { DataContext } from '../../context/DataContext';
 import { Loading } from '../layout-assets/index'
@@ -9,9 +8,6 @@ import {UserLibraryDTO} from '../../classes/index'
 
 const CopingSkillsPage = () => { 
     const {isLoading, allCopingSkills, allUserLibraries,fetchUserLibraries} = use(DataContext);
-
-    const [elementVisible] = useState(true) //set state for conditional rendering to HIDE added skills from showing on CopingSkills
-
     const toCreateCustomSkillForm = useNavigate();
     const toUserProfile = useNavigate();
 
@@ -91,15 +87,6 @@ const CopingSkillsPage = () => {
             <div className="button" style={{textAlign: 'center', marginTop: '20px'}}>
             <ReusableButton onClick={handlePageRedirect} text={"New Tool +"} style={{width: '95px', height: '35px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '8px', border: 'none'}}/> <br></br> 
             </div>            
-            <div>
-                {!elementVisible && 
-                    <ul>
-                        {[...allCopingSkills].map((cskill) => (
-                        <ReusableItem key={cskill.id} cskill={cskill} />
-                        ))}
-                    </ul>
-                };
-            </div>
         </div>
     );
     }   
