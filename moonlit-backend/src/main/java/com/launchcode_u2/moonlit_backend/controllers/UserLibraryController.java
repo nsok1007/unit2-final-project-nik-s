@@ -19,6 +19,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/moonlit/users/library")
+@CrossOrigin(origins = "http://localhost:5173")
 public class UserLibraryController {
 
     @Autowired
@@ -62,7 +63,7 @@ public class UserLibraryController {
     }
 
 
-    // HTTP DELETE request to delete an existing UserLibrary from the database
+    // HTTP DELETE request to delete an existing UserLibrary entry from UserProfile w/out deleting from DB
     // http://localhost:8080/moonlit/users/library/delete/2 (EX)
     @DeleteMapping(value="/delete/{userLibraryId}")
     public ResponseEntity<?> deleteCopingSkill(@PathVariable Long userLibraryId) throws NoResourceFoundException {
