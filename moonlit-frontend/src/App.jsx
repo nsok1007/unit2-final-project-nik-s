@@ -16,7 +16,7 @@ import {
 } from './components/pages/index';
 import {
     CustomSkillAddForm,
-    EditCustomToolForm,
+    CustomSkillEditForm,
 } from './components/pages/features/coping-tools/index'
 import './App.css'
 import './index.css'
@@ -47,7 +47,7 @@ export default function App(){
         }
     
         const handleNavEdit = (cskillId) => { 
-        navigate(`/features/coping-skills/editcustomtoolform/${cskillId}`);
+        navigate(`/features/coping-skills/editform/${cskillId}`);
         };
 
     //.filter() iterates & updates favoriteTool based on if the item still matches a known name within that array
@@ -77,21 +77,17 @@ export default function App(){
                 />
                 <Route path="/features/coping-tools/customskilladdform" element={
                     <CustomSkillAddForm 
-                        setFavoriteTool={setFavoriteTool} 
                         handleNavCopingSkills={handleNavCopingSkills}/>
                     }
                 />
-                <Route path="/features/coping-skills/editcustomtoolform/:cskillId" element={
-                    <EditCustomToolForm
-                        favoriteTool={favoriteTool}
-                        setFavoriteTool={setFavoriteTool}
+                <Route path="/features/coping-skills/editform/:cskillId" element={
+                    <CustomSkillEditForm
                         handleNavBack={handleNavBack} 
                         handleNavEdit={handleNavEdit} />
                     }
                 />
                 <Route path="/userprofile" element={
                     <UserProfile
-                        favoriteTool={favoriteTool}
                         handleOnDelete={handleOnDelete} //passing functions and variables as props to child //nameOfProperty={nameOfProperty}
                         handleNavEdit={handleNavEdit}
                         setFavoriteTool={setFavoriteTool} />
