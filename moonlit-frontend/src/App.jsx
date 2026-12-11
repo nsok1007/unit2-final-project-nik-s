@@ -21,6 +21,7 @@ import {
 import './App.css'
 import './index.css'
 import { DataProvider } from './context/DataContext';
+import UserLoginPage from './components/pages/pseudo-user-auth/UserLoginPage';
 
 
 export default function App(){ 
@@ -98,6 +99,10 @@ export default function App(){
                     <Contact 
                         handleNavHome={handleNavHome}/>
                     } 
+                />
+                <Route path="/pseudo-user-auth/userloginpage" element={
+                    <UserLoginPage />
+                }
                 />
                 <Route path="*" element={<ErrorMessage />} // * is the symbol for N/A on site
                 />

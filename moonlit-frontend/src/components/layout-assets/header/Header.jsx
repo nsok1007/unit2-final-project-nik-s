@@ -14,6 +14,7 @@ export default function Header() {
                     <NavLink to="./about">About</NavLink>
                     <NavLink to="./contact">Contact</NavLink>
                     <NavLink to="./userprofile">User</NavLink>
+                    <button><NavLink to="../pseudo-user-auth/userloginpage">Login</NavLink></button>
                 </div>
                 <div className="burger-section">
                     <Burger/>
