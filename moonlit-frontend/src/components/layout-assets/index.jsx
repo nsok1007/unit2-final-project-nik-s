@@ -5,6 +5,7 @@ import {default as Disclaimer} from './Disclaimer';
 import {default as ReusableButton} from './ReusableButton';
 import {default as Loading} from './Loading'
 import {default as ReusableFormInput} from './ReusableFormInput';
+import {default as ReusableInputValidation} from './ReusableInputValidation';
 
 export {
     Footer,
@@ -14,4 +15,5 @@ export {
     ReusableButton,
     Loading,
     ReusableFormInput,
+    ReusableInputValidation,
 }
