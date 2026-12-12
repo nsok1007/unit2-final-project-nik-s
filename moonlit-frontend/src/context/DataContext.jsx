@@ -10,6 +10,8 @@ export const DataProvider = ({ children }) => {
     const [allUsers, setAllUsers] = useState(null);
     const [allUserLibraries, setAllUserLibraries] = useState(null);
 
+    const [userAccess, setUserAccess] = useState(false); // assume always not logged in initially
+
     const fetchCopingSkills = async () => {
         const copingSkills = [];
 
@@ -120,9 +122,17 @@ export const DataProvider = ({ children }) => {
         }
     }, [allCopingSkills, allUsers, allUserLibraries])
 
+    const userLogin = () => {
+        setUserAccess(true);
+    }
+
+    const userLogOut = () => {
+        setUserAccess(false);
+    }
+
     return (
         <DataContext.Provider
-        value = {{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills, fetchUsers, fetchUserLibraries}}>
+        value = {{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills, fetchUsers, fetchUserLibraries, setUserAccess, userAccess, userLogin, userLogOut}}>
             {children}
         </DataContext.Provider>
     )
