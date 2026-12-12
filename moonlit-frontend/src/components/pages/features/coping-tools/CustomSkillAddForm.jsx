@@ -2,7 +2,7 @@ import {useState, use} from 'react';
 import ReusableButton from '../../../layout-assets/ReusableButton';
 import {useNavigate} from 'react-router';
 import { DataContext } from '../../../../context/DataContext';
-import { Loading } from '../../../layout-assets/index'
+import { Loading, ReusableFormInput } from '../../../layout-assets/index'
 import CopingSkillDTO from '../../../../classes/CopingSkillDTO';
 
 const CustomSkillAddForm = ({handleNavCopingSkills}) => {
@@ -64,7 +64,7 @@ const CustomSkillAddForm = ({handleNavCopingSkills}) => {
                 <label>
                     Title: 
                     <br></br>
-                    <input
+                    <ReusableFormInput
                         type="text" 
                         name="title"
                         value={customSkill.title}
