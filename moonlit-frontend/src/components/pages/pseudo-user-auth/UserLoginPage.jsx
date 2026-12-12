@@ -1,11 +1,11 @@
 import {use, useState} from 'react';
 import {useNavigate} from 'react-router';
 import {DataContext} from '../../../context/DataContext';
-import {ReusableButton} from '../../layout-assets/index';
+import {ReusableButton, ReusableFormInput} from '../../layout-assets/index';
 import {Loading} from '../../layout-assets/index';
 
 const UserLoginPage = () => {
-    const {isLoading, allUsers} = use(DataContext);
+    const {isLoading, allUsers, userAccess, setUserAccess} = use(DataContext);
 
     const toUserProfile = useNavigate();
     const handleSignedInRedirect = () => {
@@ -28,15 +28,15 @@ const UserLoginPage = () => {
     } else {
         const handleLoginRequest = event => {
         event.preventDefault();
+        console.log("Login request submitted.");
          let userCredential = [...allUsers].find(user => user.username == username);
          let passwordCredential = "moonlitDemo25"; // dummy password 
         if(userCredential && password === passwordCredential) {
-            // <div>
-            //     <p>Success! You have been logged in.</p>
-            // </div>
-            handleSignedInRedirect
+                setUserAccess(true);
+                handleSignedInRedirect();
         } else {
-            // error logic
+            setUserAccess(false); 
+            
         }
     }
 
@@ -47,28 +47,30 @@ const UserLoginPage = () => {
                 <label>
                     Username:
                     <br></br>
-                    <input 
+                    <ReusableFormInput 
                         type = "text"
                         name = "username"
                         value = {username}
                         onChange = {handleUsernamelChange} // enable live typing progress
                         placeholder = "Please enter your username"
-                        required
+                        pattern= "[a-z]{4,}" // revise to match title reqs
+                        title = "Must be at least 4 characters and contain 1 lowercase letter." 
                     />
                 </label>
                 <label>
                     Password:
                     <br></br>
-                    <input 
+                    <ReusableFormInput 
                         type = "password"
                         name = "password"
                         value = {password}
                         onChange = {handlePasswordChange}
                         placeholder = "Please enter your password"
-                        required
+                        pattern= "[A-Za-z0-9]{8,}" // revise to match title reqs
+                        title= "Must be at least 8 characters and include one lowercase letter, one uppercase letter, and one number."
                     />
                 </label>
-                 <ReusableButton type={"submit"} text={"Login"} style={{width: '95px', height: '35px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '8px', border: 'none'}}/> <br></br> 
+                 <ReusableButton type={"submit"} disabled={userAccess} text={"Login"} style={{width: '95px', height: '35px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '8px', border: 'none'}}/> <br></br> 
             </form>
         </div>
     )
