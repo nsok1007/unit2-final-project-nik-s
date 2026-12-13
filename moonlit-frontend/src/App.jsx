@@ -1,5 +1,5 @@
 import {useNavigate, Routes, Route} from 'react-router';
-import {useState, useEffect} from 'react';
+import {use, useState, useEffect} from 'react';
 import {
     Footer,
     Header,
@@ -18,13 +18,14 @@ import {
     CustomSkillAddForm,
     CustomSkillEditForm,
 } from './components/pages/features/coping-tools/index'
+import UserLoginPage from './components/pages/pseudo-user-auth/UserLoginPage'
 import './App.css'
 import './index.css'
-import { DataProvider } from './context/DataContext';
-import UserLoginPage from './components/pages/pseudo-user-auth/UserLoginPage';
+import { DataContext } from './context/DataContext';
 
 
 export default function App(){ 
+    const {userAccess} = use(DataContext);
     const favoriteToolFromLS = JSON.parse(localStorage.getItem('favoriteTool'));
     const [favoriteTool, setFavoriteTool] = useState(favoriteToolFromLS ? favoriteToolFromLS : []);  //setting state for CopingSkills
     
@@ -59,7 +60,6 @@ export default function App(){
         };
 
     return(
-        <DataProvider>
         <div className="container-wrapper">
             <Header />
             <div className="main-content">
@@ -76,24 +76,30 @@ export default function App(){
                         handleNavBack={handleNavEdit} />
                     } 
                 />
+                {userAccess ?
                 <Route path="/features/coping-tools/customskilladdform" element={
                     <CustomSkillAddForm 
                         handleNavCopingSkills={handleNavCopingSkills}/>
                     }
                 />
+                : ''}
+                {userAccess ?                
                 <Route path="/features/coping-skills/editform/:cskillId" element={
                     <CustomSkillEditForm
                         handleNavBack={handleNavBack} 
                         handleNavEdit={handleNavEdit} />
                     }
                 />
+                : ''}
+                {userAccess ?
                 <Route path="/userprofile" element={
                     <UserProfile
                         handleOnDelete={handleOnDelete} //passing functions and variables as props to child //nameOfProperty={nameOfProperty}
                         handleNavEdit={handleNavEdit}
                         setFavoriteTool={setFavoriteTool} />
                     }
-                />
+                /> 
+                : ''}
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={
                     <Contact 
@@ -104,6 +110,7 @@ export default function App(){
                     <UserLoginPage />
                 }
                 />
+
                 <Route path="*" element={<ErrorMessage />} // * is the symbol for N/A on site
                 />
             </Routes>   <br></br>
@@ -111,7 +118,6 @@ export default function App(){
             </div>
             <Footer />
         </div>
-        </DataProvider>
 
     );
 };
