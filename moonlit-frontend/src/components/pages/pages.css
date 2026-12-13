@@ -77,6 +77,7 @@ input{
     border-radius: 8px;
     background-color: var(--link-hover-color); /* #c2baf1 -- only page using it outside of a link*/
     border: 1px solid var(--link-hover-color);
+    color: var(--offwhite-variant-color);
     display: inline-block;
     box-sizing: borderbox;
 }
@@ -91,6 +92,7 @@ textarea{
     border-radius: 8px;
     background-color: var(--link-hover-color);
     border: 1px solid var(--link-hover-color);
+    color: var(--offwhite-variant-color);
     font-family:Arial, Helvetica, sans-serif;
 }
 .button{

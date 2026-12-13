@@ -92,7 +92,7 @@ const CustomSkillAddForm = ({handleNavCopingSkills}) => {
                 </div>
             </form>    
             <div className="button">
-                <ReusableButton onClick={handleNavCopingSkills} text={"Back"} style={{display: 'flex', flexDirection: 'column', marginTop: "310px", marginLeft: '-380px', width: "100px", height: "25px", textAlign: "center", alignContent: "center", justifyContent: "center", borderRadius: "8px", border: "none"}} />
+                <ReusableButton onClick={handleNavCopingSkills} text={"Back"} style={{display: 'flex', flexDirection: 'column', marginTop: "340px", marginLeft: '-380px', width: "100px", height: "25px", textAlign: "center", alignContent: "center", justifyContent: "center", borderRadius: "8px", border: "none"}} />
             </div>
         </div> 
     );

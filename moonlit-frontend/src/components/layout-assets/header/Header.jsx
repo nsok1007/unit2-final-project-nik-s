@@ -12,6 +12,11 @@ export default function Header() {
         toHome('/home');
     };
 
+     const toUserLogin = useNavigate();
+    const handleLoginPageRedirect = () => {
+        toUserLogin('./pseudo-user-auth/userloginpage');
+    };
+
     const handleLogoutRequest = () => {
         setUserAccess(false);
         handleSignedOutRedirect();
@@ -28,7 +33,7 @@ export default function Header() {
                     <NavLink to="./about">About</NavLink> 
                     <NavLink to="./contact">Contact</NavLink>
                     {userAccess ? <NavLink to="./userprofile">User</NavLink> : ''}
-                    {userAccess ?  <ReusableButton type="button" onClick={handleLogoutRequest} text={"Logout"} style={{width: '95px', height: '35px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '8px', border: 'none'}}/> : <button><NavLink to="../pseudo-user-auth/userloginpage">Login</NavLink></button>} {/* condition ? true : false */}
+                    {userAccess ?  <ReusableButton type="button" onClick={handleLogoutRequest} text={"Logout"} style={{width: '55px', height: '20px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '2px', border: 'none'}}/> : <ReusableButton type="button" onClick={handleLoginPageRedirect} text={"Login"} style={{width: '55px', height: '20px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '2px', border: 'none'}}/>} {/* condition ? true : false */}
                 </div>
                 <div className="burger-section">
                     <Burger/>

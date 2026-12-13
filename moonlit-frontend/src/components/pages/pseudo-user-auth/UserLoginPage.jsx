@@ -50,9 +50,9 @@ const UserLoginPage = () => {
 
     return (
         <div>
-            <form onSubmit ={handleLoginRequest}>
-                <h2>Login</h2>
-                <label>
+            <form onSubmit={handleLoginRequest}>
+                <h2 className="subtitle">Login</h2>
+                <label className="detail-description">
                     Username:
                     <br></br>
                     <ReusableFormInput 
@@ -65,7 +65,7 @@ const UserLoginPage = () => {
                         title = "Must be at least 4 characters and contain 1 lowercase letter." 
                     />
                 </label>
-                <label>
+                <label className="detail-description">
                     Password:
                     <br></br>
                     <ReusableFormInput 
@@ -82,7 +82,7 @@ const UserLoginPage = () => {
                         inputErrorMessage={inputErrorMessage}
                     />
                 </label>
-                 <ReusableButton type={"submit"} disabled={userAccess} text={"Login"} style={{width: '95px', height: '35px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '8px', border: 'none'}}/> <br></br> 
+                 <ReusableButton type={"submit"} disabled={userAccess} text={"Login"} style={{marginTop: '20px', width: '95px', height: '25px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '8px', border: 'none'}}/> <br></br> 
             </form>
         </div>
     )

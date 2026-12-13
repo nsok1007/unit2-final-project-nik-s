@@ -1,14 +1,56 @@
 :root {
-    --bg-color: #1f3952; /* burger.css: menu-links ✅, header.css: .nav-bar .burger-section ✅, footer.css: .footer ✅ */
-    --global-page-bg-color: #2a4c6c; /* index.css (all pages) ✅ */
-    --primary-font-color: #ffffff; /* header.css: nav h1 nav a:navNavLink ✅, index.css: a (global) ✅, pages.css: .header-title .subtitle .li .button :hover .errorMessage ✅, footer.css: footer  ✅ */
-    --link-hover-color: #c2baf1; /* header.css: nav h1 a:hover ✅, pages.css: .li a:hover input textarea ✅ */
-    --nav-link-hover-color: #d9d3ff; /* header.css: nav a:hover ✅ */
-    --nav-link-active-color: #c3e2fff0; /* header.css: nav a:active ✅ */
-    --nav-burger-link-color: rgb(252, 247, 247); /* header.css: nav-burger a ✅ */
-    --nav-burger-hover-color: #d7d1ff; /* header.css nav-burger: nav a:hover ✅ */
-    --nav-burger-active-color: #91c8ff6c; /* header.css nav-burger: nav a:active ✅ */
-    --burger-section-box-shadow-color: #aeaeae; /* header.css .burger-section: box-shadow ✅ */
-    --offwhite-variant-color: #fffffe; /* pages.css: .body .contact-form .button :hover .custom-form .detail-name .detail-description .edit-custom-form ✅ */
-    --button-background-color: #a1a1a1; /* pages.css: .button :hover ✅*/
+    /* Light Mode */
+    --bg-color: #070D12; 
+    --global-page-bg-color: #142433; 
+    --primary-font-color: #fafafa;
+    --link-hover-color: #475a6bf0;
+    --nav-link-hover-color: #cbbfff; 
+    --nav-link-active-color: #c3e2fff0; 
+    --nav-burger-link-color: rgb(252, 247, 247); 
+    --nav-burger-hover-color: #cbbfff; /* refactor */
+    --nav-burger-active-color: #c3e2fff0; /* refactor */
+    --burger-section-box-shadow-color: #aeaeae; 
+    --offwhite-variant-color: #f2f2f2; 
+    --button-background-color: #808080; 
+
+    /* Dark Mode (REVERSE Dark & Light when happy w/ colors) */
+    --bg-color2: #1f3952; 
+    --global-page-bg-color2: #2a4c6c; 
+    --primary-font-color2: #ffffff;
+    --link-hover-color2: #c2baf1;
+    --nav-link-hover-color2: #d9d3ff; 
+    --nav-link-active-color2: #c3e2fff0; 
+    --nav-burger-link-color2: rgb(252, 247, 247); 
+    --nav-burger-hover-color2: #d7d1ff; 
+    --nav-burger-active-color2: #91c8ff6c; 
+    --burger-section-box-shadow-color2: #aeaeae; 
+    --offwhite-variant-color2: #fffffe; 
+    --button-background-color2: #a1a1a1; 
 }
+
+/* Reference sheet (DELETE AFTER DARK MODE COMPLETE)
+    --bg-color: #1f3952; 
+        burger.css: menu-links, header.css: .nav-bar .burger-section, footer.css: .footer 
+    --global-page-bg-color: #2a4c6c; 
+        index.css (all pages)
+    --primary-font-color: #ffffff; 
+        header.css: nav h1 nav a:navNavLink, index.css: a (global), pages.css: .header-title .subtitle .li .button :hover .errorMessage, footer.css: footer
+    --link-hover-color: #c2baf1; 
+        header.css: nav h1 a:hover, pages.css: .li a:hover input textarea 
+    --nav-link-hover-color: #d9d3ff; 
+        header.css: nav a:hover 
+    --nav-link-active-color: #c3e2fff0; 
+        header.css: nav a:active 
+    --nav-burger-link-color: rgb(252, 247, 247); 
+        header.css: nav-burger a 
+    --nav-burger-hover-color: #d7d1ff; 
+        header.css nav-burger: nav a:hover 
+    --nav-burger-active-color: #91c8ff6c;  
+        header.css nav-burger: nav a:active 
+    --burger-section-box-shadow-color: #aeaeae;  
+        header.css .burger-section: box-shadow 
+    --offwhite-variant-color: #fffffe;  
+        pages.css: .body .contact-form .button :hover .custom-form .detail-name .detail-description .edit-custom-form 
+    --button-background-color: #a1a1a1;  
+        pages.css: .button :hover 
+*/

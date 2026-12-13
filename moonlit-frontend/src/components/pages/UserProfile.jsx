@@ -98,13 +98,14 @@ const UserProfile = ({handleNavEdit}) => {
         <h1 className="header-title">User Profile</h1>
         <h2 className="subtitle">Welcome {userInfo.firstName}</h2>
         <br></br>
-        <main>
-            <h3>Account Information</h3>
-            <p>Username: {userInfo.username}</p>
+        <main className="subtitle">
+            <h3><b>Account Information</b></h3> <br></br>
+            <p>Username: {userInfo.username}</p> <br></br>
             <p>Email: {userInfo.email}</p>
         </main>
         <br></br>
-        <h3>My Coping Skills</h3>
+        <br></br>
+        <h3 className="subtitle"><b>My Coping Skills</b></h3> <br></br>
         <section>
             <div>
                 { (userLibrary.length && favCskills.length > 0) ? <div>{favCskills}</div> : <div><p>Favorited coping skills will show up here!</p></div>}
