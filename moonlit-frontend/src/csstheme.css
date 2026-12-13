@@ -1,5 +1,19 @@
-:root {
-    /* Light Mode */
+:root { /* Light Mode */
+    --bg-color: #1f3952; 
+    --global-page-bg-color: #2a4c6c; 
+    --primary-font-color: #ffffff;
+    --link-hover-color: #c2baf1;
+    --nav-link-hover-color: #d9d3ff; 
+    --nav-link-active-color: #c3e2fff0; 
+    --nav-burger-link-color: rgb(252, 247, 247); 
+    --nav-burger-hover-color: #d7d1ff; 
+    --nav-burger-active-color: #91c8ff6c; 
+    --burger-section-box-shadow-color: #aeaeae; 
+    --offwhite-variant-color: #fffffe; 
+    --button-background-color: #a1a1a1; 
+}
+
+.darkMode { /* extension of :root (i.e., .darkMode == :root.darkMode) */
     --bg-color: #070D12; 
     --global-page-bg-color: #142433; 
     --primary-font-color: #fafafa;
@@ -12,20 +26,6 @@
     --burger-section-box-shadow-color: #aeaeae; 
     --offwhite-variant-color: #f2f2f2; 
     --button-background-color: #808080; 
-
-    /* Dark Mode (REVERSE Dark & Light when happy w/ colors) */
-    --bg-color2: #1f3952; 
-    --global-page-bg-color2: #2a4c6c; 
-    --primary-font-color2: #ffffff;
-    --link-hover-color2: #c2baf1;
-    --nav-link-hover-color2: #d9d3ff; 
-    --nav-link-active-color2: #c3e2fff0; 
-    --nav-burger-link-color2: rgb(252, 247, 247); 
-    --nav-burger-hover-color2: #d7d1ff; 
-    --nav-burger-active-color2: #91c8ff6c; 
-    --burger-section-box-shadow-color2: #aeaeae; 
-    --offwhite-variant-color2: #fffffe; 
-    --button-background-color2: #a1a1a1; 
 }
 
 /* Reference sheet (DELETE AFTER DARK MODE COMPLETE)
