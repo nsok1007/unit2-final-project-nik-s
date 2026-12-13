@@ -4,7 +4,7 @@
     position:relative;
     gap: 1rem;
     padding: 0.5rem 0;
-    background-color: #1f3952;
+    background-color: var(--bg-color);
 }
 
 @media (max-width: 650px){
@@ -30,7 +30,7 @@ nav h1 {
     display: inline;
     font-family: "Lexend Deca", sans-serif;
     font-size: 1.5rem;
-    font: #ffffff;
+    color: var(--primary-font-color);
 }
 
 nav h1 a{
@@ -38,11 +38,11 @@ nav h1 a{
 }
 
 nav h1 a:hover{
-    color:#c2baf1;
+    color: var(--link-hover-color); /* doesn't render with either hex value OR variable; a.active also doesn't render*/
 }
 
 nav a, navNavLink {
-    color: #ffffff;
+    color: var(--primary-font-color);
     display: inline-block;
     padding: 0.5rem;
     text-decoration: none;
@@ -50,11 +50,11 @@ nav a, navNavLink {
 }
 
 nav a:hover{
-    color: #d9d3ff;
+    color: var(--nav-link-hover-color);
 }
 
 nav a.active{
-    color: #c3e2fff0;
+    color: var(--nav-link-active-color);
 }
 
 @media (max-width: 500px) {
@@ -63,13 +63,13 @@ nav a.active{
     position: relative;
     }
     .nav-burger a{
-        color: rgb(252, 247, 247);
+        color: var(--offwhite-variant-color);
     }
     nav a:hover{
-        color:#d7d1ff;
+        color: var(--link-hover-color);
     }
     nav a.active{
-    color: #91c8ff6c;
+    color: var(--nav-burger-active-color); /* renders in the normal nav bar -- not burger nav menu*/
     transition: color 1s ease-in-out;
     }
 }
@@ -89,7 +89,7 @@ nav a.active{
         right: 0;
         z-index: 2;
         object-fit: fill;
-        background-color: #1f3952;
-        box-shadow: #aeaeae;
+        background-color: var(--bg-color);
+        box-shadow: var(----burger-section-box-shadow-color);
     }
 }
