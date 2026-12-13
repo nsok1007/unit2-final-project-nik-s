@@ -1,11 +1,17 @@
 import {use} from 'react';
+import {useNavigate} from 'react-router';
 import { DataContext } from '../../context/DataContext';
 import ReusableItem from './features/coping-tools/ReusableItem'
 import ReusableButton from '../layout-assets/ReusableButton'
 import {Loading} from '../layout-assets/index'
 
 const UserProfile = ({handleNavEdit}) => {
-    const{isLoading, allCopingSkills, allUserLibraries, fetchCopingSkills} = use(DataContext);
+    const{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills} = use(DataContext);
+
+    const toCreateCustomSkillForm = useNavigate();
+    const handlePageRedirect = () => {
+        toCreateCustomSkillForm('/features/coping-tools/customskilladdform');
+    };
 
     if (isLoading){
         return <Loading />
@@ -74,23 +80,39 @@ const UserProfile = ({handleNavEdit}) => {
         let favCskills = userLibrary.map(userLibrary => {
             return (
             <div key={userLibrary.copingSkill.title}>
-                 <ReusableItem cskill={userLibrary.copingSkill} />
+                <ReusableItem cskill={userLibrary.copingSkill} />
                 <div className="button" style={{display: 'flex', justifyContent: 'center', textAlign: 'center', marginTop: '5px', marginBottom: '10px', gap: '5px'}}>
-                <ReusableButton onClick={() => handleNavEdit(userLibrary.copingSkill.id)} text={"Edit"}  style={{marginTop: "10px", width: "50px", height: "20px", textAlign: "center", alignContent: "center", justifyContent: "center", borderRadius: "8px", border: "none"}} />
-                <ReusableButton onClick={() => handleDelete(userLibrary.copingSkill)} text={"Delete"} style={{marginTop: "10px", width: "50px", height: "20px", textAlign: "center", alignContent: "center", justifyContent: "center", borderRadius: "8px", border: "none"}} />
+                    <ReusableButton onClick={() => handleNavEdit(userLibrary.copingSkill.id)} text={"Edit"}  style={{marginTop: "10px", width: "50px", height: "20px", textAlign: "center", alignContent: "center", justifyContent: "center", borderRadius: "8px", border: "none"}} />
+                    <ReusableButton onClick={() => handleDelete(userLibrary.copingSkill)} text={"Delete"} style={{marginTop: "10px", width: "50px", height: "20px", textAlign: "center", alignContent: "center", justifyContent: "center", borderRadius: "8px", border: "none"}} />
+                </div>
             </div>
-        </div>
-        );
-    })
+            );
+        })
+
+        let userInfo = [...allUsers].find(userInfo => userInfo.id == 1)
+        console.log(userInfo)
+
+
     return (
     <div>
-        <h1 className="header-title">User Library</h1>
-        <h2 className="subtitle">My Skills</h2>
+        <h1 className="header-title">User Profile</h1>
+        <h2 className="subtitle">Welcome {userInfo.firstName}</h2>
         <br></br>
+        <main>
+            <h3>Account Information</h3>
+            <p>Username: {userInfo.username}</p>
+            <p>Email: {userInfo.email}</p>
+        </main>
+        <br></br>
+        <h3>My Coping Skills</h3>
         <section>
             <div>
                 { (userLibrary.length && favCskills.length > 0) ? <div>{favCskills}</div> : <div><p>Favorited coping skills will show up here!</p></div>}
             </div>
+            <br></br>
+            <div className="button" style={{textAlign: 'center', marginTop: '20px'}}>
+            <ReusableButton onClick={handlePageRedirect} text={"New Tool +"} style={{width: '95px', height: '35px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '8px', border: 'none'}}/> <br></br> 
+            </div>        
         </section>
     </div>
     )

@@ -8,12 +8,7 @@ import {UserLibraryDTO} from '../../classes/index'
 
 const CopingSkillsPage = () => { 
     const {isLoading, allCopingSkills, allUserLibraries,fetchUserLibraries} = use(DataContext);
-    const toCreateCustomSkillForm = useNavigate();
     const toUserProfile = useNavigate();
-
-    const handlePageRedirect = () => {
-        toCreateCustomSkillForm('/features/coping-tools/customskilladdform');
-    };
 
      const saveDefaultSkill = async newUserLibraryDTO => {
             try {
@@ -83,10 +78,7 @@ const CopingSkillsPage = () => {
                 <p>
                     No Coping Skills to display!
                 </p>
-            )}   
-            <div className="button" style={{textAlign: 'center', marginTop: '20px'}}>
-            <ReusableButton onClick={handlePageRedirect} text={"New Tool +"} style={{width: '95px', height: '35px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '8px', border: 'none'}}/> <br></br> 
-            </div>            
+            )}       
         </div>
     );
     }   
