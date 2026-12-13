@@ -90,6 +90,6 @@ nav a.active{
         z-index: 2;
         object-fit: fill;
         background-color: var(--bg-color);
-        box-shadow: var(----burger-section-box-shadow-color);
+        box-shadow: var(--burger-section-box-shadow-color);
     }
 }
