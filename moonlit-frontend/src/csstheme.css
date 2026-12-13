@@ -1,0 +1,14 @@
+:root {
+    --background-color: #1f3952; /* burger.css: menu-links, header.css: .nav-bar .burger-section */
+    --global-page-bg-color: #2a4c6c; /* index.css (all pages) ✅ */
+    --primary-font-color: #ffffff; /* header.css: nav h1 nav a:navNavLink, index.css: a (global) ✅, pages.css: .header-title .subtitle .li .button :hover .errorMessage*/
+    --link-hover-color: #c2baf1; /* header.css: nav h1 a:hover, pages.css: .li a:hover input textarea */
+    --nav-link-hover-color: #d9d3ff; /* header.css: nav a:hover */
+    --nav-link-active-color: #c3e2fff0; /* header.css: nav a:active */
+    --nav-burger-link-color: rgb(252, 247, 247); /* header.css: nav-burger a */
+    --nav-burger-hover-color: #d7d1ff; /* header.css nav-burger: nav a:hover */
+    --nav-burger-active-color: #91c8ff6c; /* header.css nav-burger: nav a:active */
+    --burger-section-box-shadow-color: #aeaeae; /* header.css .burger-section: box-shadow */
+    --offwhite-variant-color: #fffffe; /* pages.css: .body .contact-form .button :hover .custom-form .detail-name .detail-description .edit-custom-form */
+    --button-background-color: #a1a1a1; /* pages.css: .button :hover */
+}
