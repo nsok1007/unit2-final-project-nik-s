@@ -7,7 +7,7 @@ import { Loading } from '../layout-assets/index'
 import {UserLibraryDTO} from '../../classes/index'
 
 const CopingSkillsPage = () => { 
-    const {isLoading, allCopingSkills, allUserLibraries,fetchUserLibraries} = use(DataContext);
+    const {isLoading, allCopingSkills, allUserLibraries,fetchUserLibraries, userAccess} = use(DataContext);
     const toUserProfile = useNavigate();
 
      const saveDefaultSkill = async newUserLibraryDTO => {
@@ -46,7 +46,7 @@ const CopingSkillsPage = () => {
         } else {
             saveDefaultSkill(userLibraryDTO);
         } 
-}
+    }
 
     if (isLoading) {
         return <Loading />
@@ -61,7 +61,10 @@ const CopingSkillsPage = () => {
                     {cskill.title}
                     </Link>
                     <div className="button">
-                        <ReusableButton onClick={() => handleAddSkillOnClick(cskill)} text={"Add +"} style={{marginLeft: '10px', width: '50px', height: '20px', textAlign: 'center', justifyContent: 'center', borderRadius: '8px', border: 'none'}} /> <br></br>
+                        {userAccess ?
+                        <ReusableButton onClick={() => handleAddSkillOnClick(cskill)} text={"Add +"} style={{marginLeft: '10px', width: '50px', height: '20px', textAlign: 'center', justifyContent: 'center', borderRadius: '8px', border: 'none'}} /> 
+                        : '' 
+                        }
                     </div>
                 </li>  
             </ul>
