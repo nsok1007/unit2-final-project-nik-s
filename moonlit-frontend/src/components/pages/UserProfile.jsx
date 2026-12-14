@@ -1,5 +1,6 @@
 import {use} from 'react';
 import {useNavigate} from 'react-router';
+import {toast} from 'react-toastify';
 import { DataContext } from '../../context/DataContext';
 import ReusableItem from './features/coping-tools/ReusableItem'
 import ReusableButton from '../layout-assets/ReusableButton'
@@ -29,10 +30,10 @@ const UserProfile = ({handleNavEdit}) => {
                     fetchUserLibraries();
                 }
             } catch (error) {
+                toast.error("Sorry! This skill could not be removed from your profile.")
                 console.error(error.message);
-            } finally {
-                // conditional message TBD
             }
+            
         }
         const handleOnDelete = async id => {
             let updateUserProfile = [...allUserLibraries].find(userLibrary => userLibrary.copingSkill.id == id);
@@ -54,9 +55,8 @@ const UserProfile = ({handleNavEdit}) => {
                     fetchCopingSkills();
                 }
             } catch (error) {
+                toast.error("Sorry! This skill could not be permanently deleted.")
                 console.error(error.message);
-            } finally {
-                // conditional message TBD
             }
         }
 
