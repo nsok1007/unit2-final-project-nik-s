@@ -1,8 +1,8 @@
 import {useState, use} from 'react';
-import ReusableButton from '../../../layout-assets/ReusableButton';
 import {useNavigate} from 'react-router';
+import {toast} from 'react-toastify';
 import { DataContext } from '../../../../context/DataContext';
-import { Loading, ReusableFormInput } from '../../../layout-assets/index'
+import { Loading, ReusableButton, ReusableFormInput } from '../../../layout-assets/index'
 import CopingSkillDTO from '../../../../classes/CopingSkillDTO';
 
 const CustomSkillAddForm = ({handleNavCopingSkills}) => {
@@ -30,14 +30,14 @@ const CustomSkillAddForm = ({handleNavCopingSkills}) => {
                 const errorMessage = await response.json(); // unpackages json
                 throw new Error(errorMessage.message || `Error: ${response.status}`);
             } else {
-                fetchUserLibraries()
-                toUserProfile('/userProfile')
+                fetchUserLibraries();
+                toUserProfile('/userProfile');
+                toast.success("Success! Your new skill has been saved to your profile.");
             }
         } catch (error) {
+            toast.error("Sorry! Your new skill could not be created.")
             console.error(error.message);
-        } finally {
-            // conditional message TBD
-        }
+        } 
     }
 
     const handleCustomSkillChange = event => {
@@ -52,7 +52,7 @@ const CustomSkillAddForm = ({handleNavCopingSkills}) => {
         event.preventDefault();
         const copingSkillDTO = new CopingSkillDTO(customSkill.title,customSkill.description,1); // pay attention to order of info recieved!!
         if(!copingSkillDTO.isValid()) {
-            //
+            toast.error("Please ensure your custom coping skill has a name AND description.");
         } else {
             saveCustomSkill(copingSkillDTO);
         }
