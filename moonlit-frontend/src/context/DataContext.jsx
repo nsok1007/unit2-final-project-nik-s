@@ -11,6 +11,7 @@ export const DataProvider = ({ children }) => {
     const [allUserLibraries, setAllUserLibraries] = useState(null);
 
     const [userAccess, setUserAccess] = useState(false); // assume always not logged in initially
+    const [darkMode, setDarkMode] = useState(false); // assume always not in Dark Mode initially
 
     const fetchCopingSkills = async () => {
         const copingSkills = [];
@@ -130,9 +131,30 @@ export const DataProvider = ({ children }) => {
         setUserAccess(false);
     }
 
+    const darkModeEnabled = () => {
+        setDarkMode(true);
+    }
+
+    const darkModeDisabled = () => {
+        setDarkMode(false);
+    }
+
+     const toggleThemeMode = () => {
+        if (!darkMode) { // !darkMode checks whether Dark Mode is currently inactive
+          darkModeEnabled(); // event handler to ACTUALLY change useState to enable Dark Mode
+        } else {
+            darkModeDisabled(); // event handler to ACTUALLY change useState to disable Dark Mode
+        }
+    }
+
+    useEffect(() => {
+        const colorTheme = document.documentElement.classList; 
+        colorTheme.toggle("darkMode", darkMode);
+    },[darkMode])
+
     return (
         <DataContext.Provider
-        value = {{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills, fetchUsers, fetchUserLibraries, setUserAccess, userAccess, userLogin, userLogOut}}>
+        value = {{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills, fetchUsers, fetchUserLibraries, setUserAccess, userAccess, userLogin, userLogOut, darkMode, darkModeEnabled, darkModeDisabled, toggleThemeMode}}>
             {children}
         </DataContext.Provider>
     )

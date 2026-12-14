@@ -6,7 +6,7 @@ import ReusableButton from '../layout-assets/ReusableButton'
 import {Loading} from '../layout-assets/index'
 
 const UserProfile = ({handleNavEdit}) => {
-    const{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills} = use(DataContext);
+    const{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills, darkMode, toggleThemeMode} = use(DataContext);
 
     const toCreateCustomSkillForm = useNavigate();
     const handlePageRedirect = () => {
@@ -93,30 +93,35 @@ const UserProfile = ({handleNavEdit}) => {
         console.log(userInfo)
 
 
-    return (
-    <div>
-        <h1 className="header-title">User Profile</h1>
-        <h2 className="subtitle">Welcome {userInfo.firstName}</h2>
-        <br></br>
-        <main className="subtitle">
-            <h3><b>Account Information</b></h3> <br></br>
-            <p>Username: {userInfo.username}</p> <br></br>
-            <p>Email: {userInfo.email}</p>
-        </main>
-        <br></br>
-        <br></br>
-        <h3 className="subtitle"><b>My Coping Skills</b></h3> <br></br>
-        <section>
-            <div>
-                { (userLibrary.length && favCskills.length > 0) ? <div>{favCskills}</div> : <div><p>Favorited coping skills will show up here!</p></div>}
-            </div>
+        return (
+        <div>
+            <h1 className="header-title">User Profile</h1>
+            <h2 className="subtitle">Welcome {userInfo.firstName}</h2>
             <br></br>
-            <div className="button" style={{textAlign: 'center', marginTop: '20px'}}>
-            <ReusableButton onClick={handlePageRedirect} text={"New Tool +"} style={{width: '95px', height: '35px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '8px', border: 'none'}}/> <br></br> 
-            </div>        
-        </section>
-    </div>
-    )
+            <main className="subtitle">
+                <h3><b>Account Information</b></h3> <br></br>
+                <p>Username: {userInfo.username}</p> <br></br>
+                <p>Email: {userInfo.email}</p>
+                
+                {darkMode ?
+                <ReusableButton onClick={toggleThemeMode} svg="/moon-regular-full.svg" style={{width: '95px', height: '35px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '8px', border: 'none'}} />
+                : <ReusableButton onClick={toggleThemeMode} svg="/sun-regular-full.svg" style={{width: '95px', height: '35px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '8px', border: 'none'}} /> 
+                }
+            </main>
+            <br></br>
+            <br></br>
+            <h3 className="subtitle"><b>My Coping Skills</b></h3> <br></br>
+            <section>
+                <div>
+                    { (userLibrary.length && favCskills.length > 0) ? <div>{favCskills}</div> : <div><p>Favorited coping skills will show up here!</p></div>}
+                </div>
+                <br></br>
+                <div className="button" style={{textAlign: 'center', marginTop: '20px'}}>
+                <ReusableButton onClick={handlePageRedirect} text={"New Tool +"} style={{width: '95px', height: '35px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '8px', border: 'none'}}/> <br></br> 
+                </div>        
+            </section>
+        </div>
+        )
     }
 }
 export default UserProfile;
