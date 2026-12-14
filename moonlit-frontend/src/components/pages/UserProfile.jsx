@@ -6,7 +6,7 @@ import ReusableButton from '../layout-assets/ReusableButton'
 import {Loading} from '../layout-assets/index'
 
 const UserProfile = ({handleNavEdit}) => {
-    const{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills, fetchUserLibraries, darkMode, toggleThemeMode} = use(DataContext);
+    const{isLoading, allUsers, allUserLibraries, fetchCopingSkills, fetchUserLibraries, darkMode, toggleThemeMode} = use(DataContext);
 
     const toCreateCustomSkillForm = useNavigate();
     const handlePageRedirect = () => {
@@ -34,10 +34,10 @@ const UserProfile = ({handleNavEdit}) => {
                 // conditional message TBD
             }
         }
-        const handleOnDelete = id => {
+        const handleOnDelete = async id => {
             let updateUserProfile = [...allUserLibraries].find(userLibrary => userLibrary.copingSkill.id == id);
             if(updateUserProfile) {
-                removeCskillFromLib(updateUserProfile.id);  // where id stands in for usersId in @DeleteMapping
+               await removeCskillFromLib(updateUserProfile.id);  // where id stands in for usersId in @DeleteMapping
             }
         }
 
@@ -59,21 +59,13 @@ const UserProfile = ({handleNavEdit}) => {
                 // conditional message TBD
             }
         }
-        const handleDeleteDatabase = id => {
-            let permRemoveCustomSkill = [...allCopingSkills]
-            .filter(copingSkill => copingSkill.moonlitDefault == false)
-            .find(copingSkill => copingSkill.id == id);
 
-            if(permRemoveCustomSkill) {
-                removeCskillFromDatabase(permRemoveCustomSkill.id);  // where id stands in for copingSkillsId in @DeleteMapping
-            }
-        }
-        function handleDelete(copingSkill) {
+        const handleDelete = async copingSkill => {
             if (copingSkill.moonlitDefault == true) {
-                handleOnDelete(copingSkill.id);
+               await handleOnDelete(copingSkill.id);
             } else if(copingSkill.moonlitDefault == false) {
-                handleOnDelete(copingSkill.id);
-                handleDeleteDatabase(copingSkill.id);
+               await handleOnDelete(copingSkill.id);
+               await removeCskillFromDatabase(copingSkill.id);
             }
         }
         let userLibrary = [...allUserLibraries].filter(userLibrary => userLibrary.user.id === 1)
