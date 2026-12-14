@@ -7,20 +7,18 @@ import {CopingSkillDTO} from '../../../../classes/index'
 
 const CustomSkillEditForm = ({handleNavBack}) => {
     const {cskillId} = useParams();
-    const {allCopingSkills} = use(DataContext);
+    const {allUserLibraries, fetchUserLibraries} = use(DataContext);
     const[isLoading, setIsLoading] = useState(true);
     const [editedCustomSkill, setEditedCustomSkill] = useState({title: "", description: "", id: ""}); 
 
     useEffect(() => {
-        if(allCopingSkills !== null) {
-            const existingCopingSkillDetail = [...allCopingSkills].find((copingSkill) => copingSkill.id == cskillId) // //Inside API, find the object and see if the property is equal to the URL parameter
-            let prevFormStateData = existingCopingSkillDetail; // can omit but helpful to understand code block (DELETE & refactor prior to submission)
-            console.log(prevFormStateData); // delete prior to submission
-            
+        if(allUserLibraries !== null) {
+            const existingCopingSkillDetail = [...allUserLibraries].find((userLibrary) => userLibrary.copingSkill.id == cskillId) // //Inside API, find the object and see if the property is equal to the URL parameter
+            console.log(existingCopingSkillDetail);
             setIsLoading(false);
-            setEditedCustomSkill(prevFormStateData); 
+            setEditedCustomSkill(existingCopingSkillDetail.copingSkill); // prevFormData (existing skill title + description)
         }
-    },[allCopingSkills,cskillId])
+    },[allUserLibraries, cskillId])
     
     if (isLoading) {
         return <Loading />
@@ -38,7 +36,9 @@ const CustomSkillEditForm = ({handleNavBack}) => {
                 const errorMessage = await response.json(); // unpackages json
                 throw new Error(errorMessage.message || `Error: ${response.status}`);
                 } else {
-                    setEditedCustomSkill(newCopingSkillDTO, cskillsId) // originally cskillsId (from useParams)
+                    // fetchCopingSkills(); Must figure out render edit form on first try w/out relogging in
+                    fetchUserLibraries(); // fixes edit change w/out refresh
+                    setEditedCustomSkill(newCopingSkillDTO, cskillsId) // originally cskillsId (from useParams) userLibrary.copingSkill.id)
                 }
             } catch (error) {
                 console.error(error.message);
