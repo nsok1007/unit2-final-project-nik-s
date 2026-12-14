@@ -6,7 +6,7 @@ import ReusableButton from '../layout-assets/ReusableButton'
 import {Loading} from '../layout-assets/index'
 
 const UserProfile = ({handleNavEdit}) => {
-    const{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills, darkMode, toggleThemeMode} = use(DataContext);
+    const{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills, fetchUserLibraries, darkMode, toggleThemeMode} = use(DataContext);
 
     const toCreateCustomSkillForm = useNavigate();
     const handlePageRedirect = () => {
@@ -26,7 +26,7 @@ const UserProfile = ({handleNavEdit}) => {
                     const errorMessage = await response.json();
                     throw new Error(errorMessage.message || `Error: ${response.status}`);
                 } else {
-                    fetchCopingSkills();
+                    fetchUserLibraries();
                 }
             } catch (error) {
                 console.error(error.message);
