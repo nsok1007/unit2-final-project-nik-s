@@ -1,5 +1,6 @@
 import {use} from 'react';
 import {useNavigate, Link} from 'react-router';
+import {toast} from 'react-toastify';
 import ReusableButton from '../layout-assets/ReusableButton';
 import './pages.css';
 import { DataContext } from '../../context/DataContext';
@@ -27,22 +28,21 @@ const CopingSkillsPage = () => {
                 toUserProfile('/userprofile')
             }  
             } catch (error) {
+                toast.error("Sorry! This skill could not be saved to your profile.")
                 console.error(error.message);
-            } finally {
-                 // conditional message TBD
             }
     };
 
     const handleAddSkillOnClick = (cskill) => {
         for (const userLibrary of allUserLibraries) {
             if (userLibrary.copingSkill.id == cskill.id && userLibrary.user.id == 1 ) {
-                console.error(`Coping skill has already been added.`); 
+                toast.error("Coping Skill has already been added.")
                 return
             }   
         }
         const userLibraryDTO = new UserLibraryDTO(1, cskill.id);
         if(!userLibraryDTO.isValid()) {
-            // error logic goes here
+            toast.error("The skill you are trying to add is invalid.")
         } else {
             saveDefaultSkill(userLibraryDTO);
         } 
