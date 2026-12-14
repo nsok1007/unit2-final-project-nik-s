@@ -97,16 +97,15 @@ const UserProfile = ({handleNavEdit}) => {
         <div>
             <h1 className="header-title">User Profile</h1>
             <h2 className="subtitle">Welcome {userInfo.firstName}</h2>
+            {darkMode ?
+                <ReusableButton onClick={toggleThemeMode} svg="/moon-regular-full.svg" style={{marginTop: '10px', marginLeft: '440px', width: '35px', height: '35px', justifyContent: 'center', alignItems: 'center', border: 'none', backgroundColor: 'var(--global-page-bg-color)'}} />
+                : <ReusableButton onClick={toggleThemeMode} svg="/sun-regular-full.svg" style={{marginTop: '10px', marginLeft: '440px', width: '35px', height: '35px', justifyContent: 'center', alignItems: 'center', border: 'none', color: 'var(--off-white-variant-color)', backgroundColor: 'var(--global-page-bg-color)'}}/> 
+            }
             <br></br>
             <main className="subtitle">
                 <h3><b>Account Information</b></h3> <br></br>
                 <p>Username: {userInfo.username}</p> <br></br>
                 <p>Email: {userInfo.email}</p>
-                
-                {darkMode ?
-                <ReusableButton onClick={toggleThemeMode} svg="/moon-regular-full.svg" style={{width: '95px', height: '35px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '8px', border: 'none'}} />
-                : <ReusableButton onClick={toggleThemeMode} svg="/sun-regular-full.svg" style={{width: '95px', height: '35px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '8px', border: 'none'}} /> 
-                }
             </main>
             <br></br>
             <br></br>
