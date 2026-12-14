@@ -1,8 +1,7 @@
 import {use, useState} from 'react';
 import {useNavigate} from 'react-router';
 import {DataContext} from '../../../context/DataContext';
-import {ReusableButton, ReusableFormInput, ReusableInputValidation} from '../../layout-assets/index';
-import {Loading} from '../../layout-assets/index';
+import {Loading, ReusableButton, ReusableFormInput, ReusableInputValidation} from '../../layout-assets/index';
 
 const UserLoginPage = () => {
     const {isLoading, allUsers, userAccess, setUserAccess} = use(DataContext);
@@ -31,7 +30,6 @@ const UserLoginPage = () => {
     } else {
         const handleLoginRequest = event => {
         event.preventDefault();
-        console.log("Login request submitted.");
          let userCredential = [...allUsers].find(user => user.username == username);
          let passwordCredential = "moonlitDemo25"; // dummy password 
         if(userCredential && password === passwordCredential) {
@@ -45,8 +43,6 @@ const UserLoginPage = () => {
             setUserAccess(false); 
             }
         }
-    
-
 
     return (
         <div>

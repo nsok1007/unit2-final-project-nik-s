@@ -1,4 +1,5 @@
 import { createContext, useEffect, useState } from 'react';
+import {toast} from 'react-toastify';
 import { CopingSkill, User, UserLibrary } from '../classes/index.jsx';
 
 export const DataContext = createContext();
@@ -35,8 +36,7 @@ export const DataProvider = ({ children }) => {
                 copingSkill.moonlitDefault,
                 );
                 copingSkills.push(newCopingSkill);
-            })
-                console.log('copingSkills', copingSkills)         
+            })       
         } catch (error) {
                 console.error(error.message);
         } finally {
@@ -61,8 +61,8 @@ export const DataProvider = ({ children }) => {
                 let newUser = new User(user.id, user.username, user.email, user.firstName);
                 users.push(newUser);
             })
-            console.log('users', users);
         } catch (error) {
+            toast.error("Unable to retrieve account information. Please refresh the page once the connection is restored.")
             console.error(error.message);
         } finally {
             setAllUsers(users);
@@ -101,7 +101,6 @@ export const DataProvider = ({ children }) => {
                 );
                 userLibraries.push(newUserLibrary);
             });
-              console.log('userLibraries', userLibraries);
         } catch (error) {
             console.error(error.message);
         } finally {
