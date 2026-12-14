@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import ReusableButton from '../../components/layout-assets/ReusableButton';
+import {ReusableButton, ReusableFormInput}  from '../../components/layout-assets/index';
 import './pages.css'
 
 export default function Contact({handleNavHome}){
@@ -51,12 +51,12 @@ export default function Contact({handleNavHome}){
                 <form className="contact-form" onSubmit={handleOnSubmit}>
                     <label>
                         Name:
-                        <input type="text" name="name" placeholder="John Doe" value={contactForm.name} onChange={handleChange} required />
+                        <ReusableFormInput type="text" name="name" placeholder="John Doe" value={contactForm.name} onChange={handleChange} required />
                     </label>
                     <br />
                     <label>
                         Email:
-                        <input type="email" name="email"  placeholder="johndoe@email.com" value={contactForm.email} onChange={handleChange} required />
+                        <ReusableFormInput type="email" name="email"  placeholder="johndoe@email.com" value={contactForm.email} onChange={handleChange} required />
                     </label>
                     <br />
                     <label>

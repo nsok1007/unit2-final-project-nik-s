@@ -1,8 +1,27 @@
-import {NavLink} from 'react-router';
-import Burger from '../header/burger-menu/Burger';
-import '../header/header.css'
+import {use} from 'react';
+import {NavLink, useNavigate} from 'react-router';
+import {ReusableButton, Burger} from '../index';
+import '../header/header.css';
+import { DataContext } from '../../../context/DataContext';
 
 export default function Header() { 
+    const {userAccess, setUserAccess} = use(DataContext);
+
+    const toHome = useNavigate();
+    const handleSignedOutRedirect = () => {
+        toHome('/home');
+    };
+
+     const toUserLogin = useNavigate();
+    const handleLoginPageRedirect = () => {
+        toUserLogin('./pseudo-user-auth/userloginpage');
+    };
+
+    const handleLogoutRequest = () => {
+        setUserAccess(false);
+        handleSignedOutRedirect();
+    }
+
     return(
         <div className="header">
             <nav className="nav-bar">
@@ -11,9 +30,10 @@ export default function Header() {
                 </div>
                 <div className="nav-burger">
                     <NavLink to="./copingskills">Coping Skills</NavLink>
-                    <NavLink to="./about">About</NavLink>
+                    <NavLink to="./about">About</NavLink> 
                     <NavLink to="./contact">Contact</NavLink>
-                    <NavLink to="./userprofile">User</NavLink>
+                    {userAccess ? <NavLink to="./userprofile">User</NavLink> : ''}
+                    {userAccess ?  <ReusableButton type="button" onClick={handleLogoutRequest} text={"Logout"} style={{width: '55px', height: '20px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '2px', border: 'none'}}/> : <ReusableButton type="button" onClick={handleLoginPageRedirect} text={"Login"} style={{width: '55px', height: '20px', textAlign: 'center', justifyContent: 'center', alignItems: 'center', borderRadius: '2px', border: 'none'}}/>} {/* condition ? true : false */}
                 </div>
                 <div className="burger-section">
                     <Burger/>

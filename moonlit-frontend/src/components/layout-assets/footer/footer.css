@@ -5,8 +5,8 @@ footer{
     align-items: center;
     gap: clamp(8px, 1vh, 16px);
     padding: 1.35rem;
-    background-color: #1f3952;
-    color: #ffffff;
+    background-color: var(--bg-color);
+    color: var(--primary-font-color);
     font-size: clamp(10px, 13px + 1rem, 16px);
 }
 

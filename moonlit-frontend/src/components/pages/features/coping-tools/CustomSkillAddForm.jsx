@@ -2,7 +2,7 @@ import {useState, use} from 'react';
 import ReusableButton from '../../../layout-assets/ReusableButton';
 import {useNavigate} from 'react-router';
 import { DataContext } from '../../../../context/DataContext';
-import { Loading } from '../../../layout-assets/index'
+import { Loading, ReusableFormInput } from '../../../layout-assets/index'
 import CopingSkillDTO from '../../../../classes/CopingSkillDTO';
 
 const CustomSkillAddForm = ({handleNavCopingSkills}) => {
@@ -64,7 +64,7 @@ const CustomSkillAddForm = ({handleNavCopingSkills}) => {
                 <label>
                     Title: 
                     <br></br>
-                    <input
+                    <ReusableFormInput
                         type="text" 
                         name="title"
                         value={customSkill.title}
@@ -92,7 +92,7 @@ const CustomSkillAddForm = ({handleNavCopingSkills}) => {
                 </div>
             </form>    
             <div className="button">
-                <ReusableButton onClick={handleNavCopingSkills} text={"Back"} style={{display: 'flex', flexDirection: 'column', marginTop: "310px", marginLeft: '-380px', width: "100px", height: "25px", textAlign: "center", alignContent: "center", justifyContent: "center", borderRadius: "8px", border: "none"}} />
+                <ReusableButton onClick={handleNavCopingSkills} text={"Back"} style={{display: 'flex', flexDirection: 'column', marginTop: "340px", marginLeft: '-380px', width: "100px", height: "25px", textAlign: "center", alignContent: "center", justifyContent: "center", borderRadius: "8px", border: "none"}} />
             </div>
         </div> 
     );

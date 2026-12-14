@@ -2,7 +2,7 @@ import {useState, useEffect, use} from 'react';
 import {useParams} from 'react-router';
 import ReusableButton from '../../../layout-assets/ReusableButton';
 import { DataContext } from '../../../../context/DataContext';
-import { Loading } from '../../../layout-assets/index'
+import { Loading, ReusableFormInput } from '../../../layout-assets/index'
 import {CopingSkillDTO} from '../../../../classes/index'
 
 const CustomSkillEditForm = ({handleNavBack}) => {
@@ -75,7 +75,7 @@ const CustomSkillEditForm = ({handleNavBack}) => {
                 <label>
                     Title: 
                     <br></br>
-                    <input
+                    <ReusableFormInput
                         type="text"
                         name="title"
                         value={editedCustomSkill.title} 
