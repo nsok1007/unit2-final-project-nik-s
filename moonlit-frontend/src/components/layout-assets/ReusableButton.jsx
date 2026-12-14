@@ -1,4 +1,4 @@
-const ReusableButton = ({type="button",onClick,text,style,disabled}) => {
+const ReusableButton = ({type="button",onClick,text,style,disabled, svg}) => {
     return (
         <button className="button"
         type={type}
@@ -6,6 +6,7 @@ const ReusableButton = ({type="button",onClick,text,style,disabled}) => {
         disabled={disabled}
         style={style}>
         {text}
+        {svg && <img src={svg} />}
       </button>
     );
 }
