@@ -1,5 +1,6 @@
 import {useNavigate, Routes, Route} from 'react-router';
 import {use, useState, useEffect} from 'react';
+import {ToastContainer} from 'react-toastify';
 import {
     Footer,
     Header,
@@ -58,7 +59,7 @@ export default function App(){
     const handleOnDelete = (name) => {
         const revisedUserLib = favoriteTool.filter((cskill) => cskill.name !== name);
         setFavoriteTool(revisedUserLib);
-        };
+    };
 
     return(
         <div className="container-wrapper">
@@ -118,6 +119,7 @@ export default function App(){
             <Disclaimer />
             </div>
             <Footer />
+            <ToastContainer />
         </div>
 
     );

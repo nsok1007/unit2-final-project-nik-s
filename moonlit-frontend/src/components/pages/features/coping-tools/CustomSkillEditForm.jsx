@@ -1,5 +1,6 @@
 import {useState, useEffect, use} from 'react';
 import {useParams} from 'react-router';
+import {toast} from 'react-toastify';
 import ReusableButton from '../../../layout-assets/ReusableButton';
 import { DataContext } from '../../../../context/DataContext';
 import { Loading, ReusableFormInput } from '../../../layout-assets/index'
@@ -14,7 +15,6 @@ const CustomSkillEditForm = ({handleNavBack}) => {
     useEffect(() => {
         if(allUserLibraries !== null) {
             const existingCopingSkillDetail = [...allUserLibraries].find((userLibrary) => userLibrary.copingSkill.id == cskillId) // //Inside API, find the object and see if the property is equal to the URL parameter
-            console.log(existingCopingSkillDetail);
             setIsLoading(false);
             setEditedCustomSkill(existingCopingSkillDetail.copingSkill); // prevFormData (existing skill title + description)
         }
@@ -36,14 +36,13 @@ const CustomSkillEditForm = ({handleNavBack}) => {
                 const errorMessage = await response.json(); // unpackages json
                 throw new Error(errorMessage.message || `Error: ${response.status}`);
                 } else {
-                    // fetchCopingSkills(); Must figure out render edit form on first try w/out relogging in
                     fetchUserLibraries(); // fixes edit change w/out refresh
-                    setEditedCustomSkill(newCopingSkillDTO, cskillsId) // originally cskillsId (from useParams) userLibrary.copingSkill.id)
+                    setEditedCustomSkill(newCopingSkillDTO, cskillsId); // originally cskillsId (from useParams) userLibrary.copingSkill.id)
+                    toast.success("Success! Changes saved.");
                 }
             } catch (error) {
+                toast.error("Sorry! Skill could not be edited.")
                 console.error(error.message);
-            } finally {
-                // conditional message TBD
             }
         } 
 
@@ -60,12 +59,9 @@ const CustomSkillEditForm = ({handleNavBack}) => {
         const handleEditSubmission = event => {
             event.preventDefault();
             const newCopingSkillDTO = new CopingSkillDTO(editedCustomSkill.title, editedCustomSkill.description,1);
-            console.log(newCopingSkillDTO); // title=title, description=description, userId=1
-            console.log(newCopingSkillDTO.isValid()); // 1
-            console.log(editedCustomSkill); //id is found using 'userId' so edit copingSkillDTO itself...
             if (newCopingSkillDTO.isValid()) {
                 EditCustomSkillDetails(newCopingSkillDTO, cskillId); // copingSkillsId String != Long (required)
-            } else console.error(`Invalid coping skill. Please provide a name and description.`); 
+            } else toast.error(`Invalid coping skill. Please provide a name and description.`); 
         }
         
     return(
