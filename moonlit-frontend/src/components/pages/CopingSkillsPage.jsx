@@ -76,9 +76,9 @@ const CopingSkillsPage = () => {
             <h2 className="subtitle">Browse skills, create your own, and add them to your library!</h2>
             <br></br>
             {allCopingSkills.length ? (
-                <div className="cskillsdisplay">{cskills}</div>
+                <div className="subtitle">{cskills}</div>
             ) : (
-                <p>
+                <p className="subtitle">
                     No Coping Skills to display!
                 </p>
             )}       

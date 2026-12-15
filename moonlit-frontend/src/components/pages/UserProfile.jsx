@@ -92,8 +92,8 @@ const UserProfile = ({handleNavEdit}) => {
             <h1 className="header-title">User Profile</h1>
             <h2 className="subtitle">Welcome {userInfo.firstName}</h2>
             {darkMode ?
-                <ReusableButton onClick={toggleThemeMode} svg="/moon-regular-full.svg" style={{marginTop: '10px', marginLeft: '440px', width: '35px', height: '35px', justifyContent: 'center', alignItems: 'center', border: 'none', backgroundColor: 'var(--global-page-bg-color)'}} />
-                : <ReusableButton onClick={toggleThemeMode} svg="/sun-regular-full.svg" style={{marginTop: '10px', marginLeft: '440px', width: '35px', height: '35px', justifyContent: 'center', alignItems: 'center', border: 'none', color: 'var(--off-white-variant-color)', backgroundColor: 'var(--global-page-bg-color)'}}/> 
+                <ReusableButton onClick={toggleThemeMode} svg="/moon-regular-full.svg" style={{marginTop: '10px', marginLeft: '440px', width: '35px', height: '35px', display: 'flex',justifyContent: 'center', alignItems: 'center', border: 'none', backgroundColor: 'transparent', filter: 'invert(1)'}} /> /* @mediaQuery to fix mobile placement */
+                : <ReusableButton onClick={toggleThemeMode} svg="/sun-regular-full.svg" style={{marginTop: '10px', marginLeft: '440px', width: '35px', height: '35px', display: 'flex',justifyContent: 'center', alignItems: 'center', border: 'none', color: 'var(--off-white-variant-color)', backgroundColor: 'transparent', filter: 'invert(1)'}}/> 
             }
             <br></br>
             <main className="subtitle">
@@ -106,7 +106,7 @@ const UserProfile = ({handleNavEdit}) => {
             <h3 className="subtitle"><b>My Coping Skills</b></h3> <br></br>
             <section>
                 <div>
-                    { (userLibrary.length && favCskills.length > 0) ? <div>{favCskills}</div> : <div><p>Favorited coping skills will show up here!</p></div>}
+                    { (userLibrary.length && favCskills.length > 0) ? <div>{favCskills}</div> : <div className="body" style={{display: 'flex', justifyContent: 'center'}}><p>Favorited coping skills will show up here!</p></div>}
                 </div>
                 <br></br>
                 <div className="button" style={{textAlign: 'center', marginTop: '20px'}}>
