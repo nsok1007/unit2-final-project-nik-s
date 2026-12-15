@@ -1,3 +1,4 @@
+import { API_URL } from '../../../../config.js';
 import {useState, use} from 'react';
 import {useNavigate} from 'react-router';
 import {toast} from 'react-toastify';
@@ -18,7 +19,7 @@ const CustomSkillAddForm = ({handleNavCopingSkills}) => {
     } else {
     const saveCustomSkill = async newUserLibraryDTO => {
         try {
-            const response = await fetch('http://localhost:8080/moonlit/copingskills/add', {
+            const response = await fetch(`${API_URL}/moonlit/copingskills/add`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

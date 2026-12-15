@@ -1,3 +1,4 @@
+import { API_URL } from '../config.js';
 import { createContext, useEffect, useState } from 'react';
 import {toast} from 'react-toastify';
 import { CopingSkill, User, UserLibrary } from '../classes/index.jsx';
@@ -18,7 +19,7 @@ export const DataProvider = ({ children }) => {
         const copingSkills = [];
 
         try {
-            const response = await fetch('http://localhost:8080/moonlit/copingskills');
+            const response = await fetch(`${API_URL}/moonlit/copingskills`);
 
             if (!response.ok) {
                 const errorMessage = await response.json(); // unpackages json
@@ -48,7 +49,7 @@ export const DataProvider = ({ children }) => {
         const users = [];
 
         try {
-            const response = await fetch('http://localhost:8080/moonlit/users');
+            const response = await fetch(`${API_URL}/moonlit/users`);
 
             if (!response.ok) {
                 const errorMessage = await response.json(); // unpackages json
@@ -73,7 +74,7 @@ export const DataProvider = ({ children }) => {
         const userLibraries = [];
 
         try {
-            const response = await fetch('http://localhost:8080/moonlit/users/library');
+            const response = await fetch(`${API_URL}/moonlit/users/library`);
 
             if (!response.ok) {
                 const errorMessage = await response.json();

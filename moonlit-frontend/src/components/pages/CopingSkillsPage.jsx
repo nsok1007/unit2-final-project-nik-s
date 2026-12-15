@@ -1,3 +1,4 @@
+import { API_URL } from '../../config.js';
 import {use} from 'react';
 import {useNavigate, Link} from 'react-router';
 import {toast} from 'react-toastify';
@@ -13,7 +14,7 @@ const CopingSkillsPage = () => {
 
      const saveDefaultSkill = async newUserLibraryDTO => {
             try {
-            const response = await fetch('http://localhost:8080/moonlit/users/library/new', {
+            const response = await fetch(`${API_URL}/moonlit/users/library/new`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

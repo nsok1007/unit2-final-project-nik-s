@@ -19,7 +19,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/moonlit/copingskills")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {"http://localhost:5173", "${moonlit.allowed-origin:http://localhost:5173}"})
 public class CopingSkillController {
 
     @Autowired

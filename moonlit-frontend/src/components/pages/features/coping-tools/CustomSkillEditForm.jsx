@@ -1,3 +1,4 @@
+import { API_URL } from '../../../../config.js';
 import {useState, useEffect, use} from 'react';
 import {useParams} from 'react-router';
 import {toast} from 'react-toastify';
@@ -25,7 +26,7 @@ const CustomSkillEditForm = ({handleNavBack}) => {
     } else {
         const EditCustomSkillDetails = async (newCopingSkillDTO) => { // .../${id} == .../${cskillId} (just visually different)
             try {
-                const response = await fetch(`http://localhost:8080/moonlit/copingskills/details/${cskillId}`, {
+                const response = await fetch(`${API_URL}/moonlit/copingskills/details/${cskillId}`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',

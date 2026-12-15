@@ -1,3 +1,4 @@
+import { API_URL } from '../../config.js';
 import {use} from 'react';
 import {useNavigate} from 'react-router';
 import {toast} from 'react-toastify';
@@ -19,7 +20,7 @@ const UserProfile = ({handleNavEdit}) => {
     } else {
         const removeCskillFromLib = async id => {
             try {
-                const response = await fetch(`http://localhost:8080/moonlit/users/library/delete/${id}`, {
+                const response = await fetch(`${API_URL}/moonlit/users/library/delete/${id}`, {
                     method: 'DELETE',
                 },
                 );
@@ -44,7 +45,7 @@ const UserProfile = ({handleNavEdit}) => {
 
         const removeCskillFromDatabase = async id => {
             try {
-                const response = await fetch(`http://localhost:8080/moonlit/copingskills/delete/${id}`, {
+                const response = await fetch(`${API_URL}/moonlit/copingskills/delete/${id}`, {
                     method: 'DELETE',
                 },
                 );
