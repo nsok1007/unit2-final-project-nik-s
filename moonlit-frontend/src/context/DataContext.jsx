@@ -122,14 +122,6 @@ export const DataProvider = ({ children }) => {
         }
     }, [allCopingSkills, allUsers, allUserLibraries])
 
-    const userLogin = () => {
-        setUserAccess(true);
-    }
-
-    const userLogOut = () => {
-        setUserAccess(false);
-    }
-
     const lightModeEnabled = () => {
         setLightMode(true);
     }
@@ -153,7 +145,7 @@ export const DataProvider = ({ children }) => {
 
     return (
         <DataContext.Provider
-        value = {{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills, fetchUsers, fetchUserLibraries, setUserAccess, userAccess, userLogin, userLogOut, lightMode, lightModeEnabled, lightModeDisabled, toggleThemeMode}}>
+        value = {{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills, fetchUsers, fetchUserLibraries, setUserAccess, userAccess, lightMode, lightModeEnabled, lightModeDisabled, toggleThemeMode}}>
             {children}
         </DataContext.Provider>
     )

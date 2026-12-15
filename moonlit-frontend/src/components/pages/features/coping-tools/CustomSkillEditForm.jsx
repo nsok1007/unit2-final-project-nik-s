@@ -23,21 +23,21 @@ const CustomSkillEditForm = ({handleNavBack}) => {
     if (isLoading) {
         return <Loading />
     } else {
-        const EditCustomSkillDetails = async (newCopingSkillDTO, cskillsId) => { // .../${id} == .../${cskillId} (just visually different)
+        const EditCustomSkillDetails = async (newCopingSkillDTO) => { // .../${id} == .../${cskillId} (just visually different)
             try {
                 const response = await fetch(`http://localhost:8080/moonlit/copingskills/details/${cskillId}`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
                     },
-                    body: JSON.stringify(newCopingSkillDTO, cskillId),
+                    body: JSON.stringify(newCopingSkillDTO),
                 });
                 if (!response.ok) {
                 const errorMessage = await response.json(); // unpackages json
                 throw new Error(errorMessage.message || `Error: ${response.status}`);
                 } else {
                     fetchUserLibraries(); // fixes edit change w/out refresh
-                    setEditedCustomSkill(newCopingSkillDTO, cskillsId); // originally cskillsId (from useParams) userLibrary.copingSkill.id)
+                    setEditedCustomSkill(newCopingSkillDTO); // originally cskillsId (from useParams) userLibrary.copingSkill.id)
                     toast.success("Success! Changes saved.");
                 }
             } catch (error) {
@@ -60,7 +60,7 @@ const CustomSkillEditForm = ({handleNavBack}) => {
             event.preventDefault();
             const newCopingSkillDTO = new CopingSkillDTO(editedCustomSkill.title, editedCustomSkill.description,1);
             if (newCopingSkillDTO.isValid()) {
-                EditCustomSkillDetails(newCopingSkillDTO, cskillId); // copingSkillsId String != Long (required)
+                EditCustomSkillDetails(newCopingSkillDTO); // copingSkillsId String != Long (required)
             } else toast.error(`Invalid coping skill. Please provide a name and description.`); 
         }
         

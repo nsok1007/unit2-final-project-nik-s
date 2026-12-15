@@ -7,17 +7,6 @@
     background-color: var(--bg-color);
 }
 
-@media (max-width: 650px){
-    .contact-form{
-        display: flex;
-        flex-direction: column;
-        position: relative;
-        width: 75%;
-        margin-left: -50px; 
-        margin-bottom: 50px;
-    }
-}
-
 @media (max-width: 500px) {
     .nav-bar{
         gap: 0;
@@ -32,15 +21,7 @@ nav h1 {
     font-size: 1.5rem;
 }
 
-nav h1 a{
-    transition: color 0.5s ease-in-out;
-}
-
-nav h1 a:hover{
-    color: var(--link-hover-color);
-}
-
-nav a, navNavLink {
+nav a {
     color: var(--primary-font-color);
     display: inline-block;
     padding: 0.5rem;
@@ -58,8 +39,8 @@ nav a.active{
 
 @media (max-width: 500px) {
     .nav-burger{
-    visibility: collapse;  
-    position: relative;
+        visibility: collapse;  
+        position: relative;
     }
     .nav-burger a{
         color: var(--offwhite-variant-color);
@@ -68,8 +49,7 @@ nav a.active{
         color: var(--link-hover-color);
     }
     nav a.active{
-    color: var(--nav-link-active-color); 
-    transition: color 1s ease-in-out;
+        transition: color 1s ease-in-out;
     }
 }
 
@@ -87,7 +67,6 @@ nav a.active{
         top: 0;
         right: 0;
         z-index: 2;
-        object-fit: fill;
         background-color: var(--bg-color);
         box-shadow: var(--burger-section-box-shadow-color);
     }

@@ -1,5 +1,5 @@
 import {useNavigate, Routes, Route} from 'react-router';
-import {use, useState, useEffect} from 'react';
+import {use} from 'react';
 import {ToastContainer} from 'react-toastify';
 import {
     Footer,
@@ -28,19 +28,8 @@ import { DataContext } from './context/DataContext';
 
 export default function App(){ 
     const {userAccess} = use(DataContext);
-    const favoriteToolFromLS = JSON.parse(localStorage.getItem('favoriteTool'));
-    const [favoriteTool, setFavoriteTool] = useState(favoriteToolFromLS ? favoriteToolFromLS : []);  //setting state for CopingSkills
-    
-    useEffect(() => {
-        localStorage.setItem(`favoriteTool`, JSON.stringify(favoriteTool));
-    }, [favoriteTool]);
-
 
     const navigate = useNavigate(); //redirect users from page A to 'URL'
-    
-        const handleNavHome = () => {
-        navigate('../home');
-        };
 
         const handleNavBack = () => {
         navigate('../userprofile');
@@ -54,13 +43,6 @@ export default function App(){
         navigate(`/features/coping-skills/editform/${cskillId}`);
         };
 
-    //.filter() iterates & updates favoriteTool based on if the item still matches a known name within that array
-    // if no match is found --> delete the skill
-    const handleOnDelete = (name) => {
-        const revisedUserLib = favoriteTool.filter((cskill) => cskill.name !== name);
-        setFavoriteTool(revisedUserLib);
-    };
-
     return(
         <div className="container-wrapper">
             <Header />
@@ -69,8 +51,7 @@ export default function App(){
                 <Route path="/" element={<Home />} /> {/*Default path is set to home */}
                 <Route path="/home" element={<Home />} />
                 <Route path="/copingskills" element={
-                    <CopingSkillsPage 
-                        handleNavBack={handleNavBack} />
+                    <CopingSkillsPage />
                     }
                 />
                 <Route path="/copingskills/:cskillId" element={
@@ -88,24 +69,20 @@ export default function App(){
                 {userAccess ?                
                 <Route path="/features/coping-skills/editform/:cskillId" element={
                     <CustomSkillEditForm
-                        handleNavBack={handleNavBack} 
-                        handleNavEdit={handleNavEdit} />
+                        handleNavBack={handleNavBack} />
                     }
                 />
                 : ''}
                 {userAccess ?
                 <Route path="/userprofile" element={
                     <UserProfile
-                        handleOnDelete={handleOnDelete} //passing functions and variables as props to child //nameOfProperty={nameOfProperty}
-                        handleNavEdit={handleNavEdit}
-                        setFavoriteTool={setFavoriteTool} />
+                        handleNavEdit={handleNavEdit} />
                     }
                 /> 
                 : ''}
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={
-                    <Contact 
-                        handleNavHome={handleNavHome}/>
+                    <Contact />
                     } 
                 />
                 <Route path="/pseudo-user-auth/userloginpage" element={

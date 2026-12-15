@@ -93,7 +93,7 @@ const UserProfile = ({handleNavEdit}) => {
                 <div className="lightdarkmode">
                      <ReusableButton onClick={toggleThemeMode}  ariaLabel={"Switch to dark mode."} svg="/moon-regular-full.svg" style={{width: '35px', height: '35px', border: 'none', backgroundColor: 'transparent', filter: 'invert(1)'}} />
                 </div>
-                : <div className="lightdarkmode"> <ReusableButton onClick={toggleThemeMode} ariaLabel={"Switch to light mode."} svg="/sun-regular-full.svg" style={{width: '35px', height: '35px', border: 'none', color: 'var(--off-white-variant-color)', backgroundColor: 'transparent', filter: 'invert(1)'}}/> 
+                : <div className="lightdarkmode"> <ReusableButton onClick={toggleThemeMode} ariaLabel={"Switch to light mode."} svg="/sun-regular-full.svg" style={{width: '35px', height: '35px', border: 'none', color: 'var(--offwhite-variant-color)', backgroundColor: 'transparent', filter: 'invert(1)'}}/> 
                 </div>
             }
             <br></br>

@@ -10,7 +10,6 @@ const CustomSkillAddForm = ({handleNavCopingSkills}) => {
     const [customSkill, setCustomSkill] = useState({
         title: "",
         description: "",
-        id: ""
     });
     const toUserProfile = useNavigate();
     

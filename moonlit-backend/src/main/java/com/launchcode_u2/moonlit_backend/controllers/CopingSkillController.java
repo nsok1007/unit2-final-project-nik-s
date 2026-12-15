@@ -64,16 +64,6 @@ public class CopingSkillController {
         return new ResponseEntity<>(copingSkill, HttpStatus.CREATED); // 201 success
     }
 
-
-    // DELETE FOLLOWING REQUEST PRIOR TO CODEBASE SUBMISSION
-    // POST Request --> used to populate default coping skills into DB *ONLY*
-//    @PostMapping(value="/add/default", consumes=MediaType.APPLICATION_JSON_VALUE, produces=MediaType.APPLICATION_JSON_VALUE) //double check if consumes=MediaType is required
-//    public ResponseEntity<?> addNewCopingSkill(@RequestBody CopingSkillDTO copingSkillData) {
-//        CopingSkill copingSkill = new CopingSkill(copingSkillData.getTitle(), copingSkillData.getDescription(), true);
-//        copingSkillRepository.save(copingSkill);
-//        return new ResponseEntity<>(copingSkill, HttpStatus.CREATED);
-//    }
-
     // Update coping skill record in the database to REFLECT edits made on front-end
     // HTTP PUT @ http://localhost:8080/moonlit/copingskills/details/16 (EX)
     @PutMapping(value="/details/{copingSkillId}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
