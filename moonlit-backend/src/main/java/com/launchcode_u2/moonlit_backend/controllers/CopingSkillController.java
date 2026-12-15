@@ -64,16 +64,6 @@ public class CopingSkillController {
         return new ResponseEntity<>(copingSkill, HttpStatus.CREATED); // 201 success
     }
 
-
-    // DELETE FOLLOWING REQUEST PRIOR TO CODEBASE SUBMISSION
-    // POST Request --> used to populate default coping skills into DB *ONLY*
-//    @PostMapping(value="/add/default", consumes=MediaType.APPLICATION_JSON_VALUE, produces=MediaType.APPLICATION_JSON_VALUE) //double check if consumes=MediaType is required
-//    public ResponseEntity<?> addNewCopingSkill(@RequestBody CopingSkillDTO copingSkillData) {
-//        CopingSkill copingSkill = new CopingSkill(copingSkillData.getTitle(), copingSkillData.getDescription(), true);
-//        copingSkillRepository.save(copingSkill);
-//        return new ResponseEntity<>(copingSkill, HttpStatus.CREATED);
-//    }
-
     // Update coping skill record in the database to REFLECT edits made on front-end
     // HTTP PUT @ http://localhost:8080/moonlit/copingskills/details/16 (EX)
     @PutMapping(value="/details/{copingSkillId}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -82,15 +72,17 @@ public class CopingSkillController {
         if (copingSkill == null) {
             String path = "/moonlit/copingskills/details/" + copingSkillId;
             throw new NoResourceFoundException(HttpMethod.PUT, path, path);
-        } else {
+        } else if (copingSkill.isMoonlitDefault() == false ) {
             copingSkill.setTitle(copingSkillData.getTitle());
             copingSkill.setDescription(copingSkillData.getDescription());
             copingSkillRepository.save(copingSkill);
             return new ResponseEntity<>(copingSkill, HttpStatus.OK);
+        } else {
+            return new ResponseEntity<>(HttpStatus.FORBIDDEN);
         }
     }
 
-    // Delete an existing coping skill from the database
+    // Delete an existing custom coping skill from the database
     // HTTP DELTE @ http://localhost:8080/moonlit/copingskills/delete/16 (EX)
     @DeleteMapping(value="/delete/{copingSkillId}")
     public ResponseEntity<CopingSkill> deleteCopingSkill(@PathVariable Long copingSkillId) throws NoResourceFoundException {
@@ -98,10 +90,12 @@ public class CopingSkillController {
         if (copingSkill == null) {
             String path = "/moonlit/copingskills/delete/" + copingSkillId;
             throw new NoResourceFoundException(HttpMethod.DELETE, path, path); // 404 not found
-        } else {
+        } else if (copingSkill.isMoonlitDefault() == false) {
             userLibraryRepository.deleteById(copingSkillId);
             copingSkillRepository.deleteById(copingSkillId);
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        } else {
+            return new ResponseEntity<>(HttpStatus.FORBIDDEN);
         }
     }
 }

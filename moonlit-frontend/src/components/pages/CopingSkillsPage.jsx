@@ -1,5 +1,6 @@
 import {use} from 'react';
 import {useNavigate, Link} from 'react-router';
+import {toast} from 'react-toastify';
 import ReusableButton from '../layout-assets/ReusableButton';
 import './pages.css';
 import { DataContext } from '../../context/DataContext';
@@ -7,7 +8,7 @@ import { Loading } from '../layout-assets/index'
 import {UserLibraryDTO} from '../../classes/index'
 
 const CopingSkillsPage = () => { 
-    const {isLoading, allCopingSkills, allUserLibraries,fetchUserLibraries} = use(DataContext);
+    const {isLoading, allCopingSkills, allUserLibraries,fetchUserLibraries, userAccess} = use(DataContext);
     const toUserProfile = useNavigate();
 
      const saveDefaultSkill = async newUserLibraryDTO => {
@@ -27,26 +28,25 @@ const CopingSkillsPage = () => {
                 toUserProfile('/userprofile')
             }  
             } catch (error) {
+                toast.error("Sorry! This skill could not be saved to your profile.")
                 console.error(error.message);
-            } finally {
-                 // conditional message TBD
             }
     };
 
     const handleAddSkillOnClick = (cskill) => {
         for (const userLibrary of allUserLibraries) {
-            if (userLibrary.copingSkill.id == cskill.id && userLibrary.user.id == 1 ) {
-                console.error(`Coping skill has already been added.`); 
+            if (userLibrary.copingSkill.id == cskill.id && userLibrary.user.id == 1 ) { // checks for duplicates: if the copingSkill.id of skill to save already exists in user 1's lib -- nope
+                toast.error("Coping Skill has already been added.")
                 return
             }   
         }
         const userLibraryDTO = new UserLibraryDTO(1, cskill.id);
         if(!userLibraryDTO.isValid()) {
-            // error logic goes here
+            toast.error("The skill you are trying to add is invalid.")
         } else {
             saveDefaultSkill(userLibraryDTO);
         } 
-}
+    }
 
     if (isLoading) {
         return <Loading />
@@ -61,7 +61,10 @@ const CopingSkillsPage = () => {
                     {cskill.title}
                     </Link>
                     <div className="button">
-                        <ReusableButton onClick={() => handleAddSkillOnClick(cskill)} text={"Add +"} style={{marginLeft: '10px', width: '50px', height: '20px', textAlign: 'center', justifyContent: 'center', borderRadius: '8px', border: 'none'}} /> <br></br>
+                        {userAccess ?
+                        <ReusableButton onClick={() => handleAddSkillOnClick(cskill)} text={"Add +"} style={{marginLeft: '10px', width: '50px', height: '20px', textAlign: 'center', justifyContent: 'center', borderRadius: '8px', border: 'none'}} /> 
+                        : '' 
+                        }
                     </div>
                 </li>  
             </ul>
@@ -73,9 +76,9 @@ const CopingSkillsPage = () => {
             <h2 className="subtitle">Browse skills, create your own, and add them to your library!</h2>
             <br></br>
             {allCopingSkills.length ? (
-                <div className="cskillsdisplay">{cskills}</div>
+                <div className="subtitle">{cskills}</div>
             ) : (
-                <p>
+                <p className="subtitle">
                     No Coping Skills to display!
                 </p>
             )}       

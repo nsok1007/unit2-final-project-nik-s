@@ -1,12 +1,13 @@
 import {use} from 'react';
 import {useNavigate} from 'react-router';
+import {toast} from 'react-toastify';
 import { DataContext } from '../../context/DataContext';
 import ReusableItem from './features/coping-tools/ReusableItem'
 import ReusableButton from '../layout-assets/ReusableButton'
 import {Loading} from '../layout-assets/index'
 
 const UserProfile = ({handleNavEdit}) => {
-    const{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills, darkMode, toggleThemeMode} = use(DataContext);
+    const{isLoading, allUsers, allUserLibraries, fetchCopingSkills, fetchUserLibraries, lightMode, toggleThemeMode} = use(DataContext);
 
     const toCreateCustomSkillForm = useNavigate();
     const handlePageRedirect = () => {
@@ -26,18 +27,18 @@ const UserProfile = ({handleNavEdit}) => {
                     const errorMessage = await response.json();
                     throw new Error(errorMessage.message || `Error: ${response.status}`);
                 } else {
-                    fetchCopingSkills();
+                    fetchUserLibraries();
                 }
             } catch (error) {
+                toast.error("Sorry! This skill could not be removed from your profile.")
                 console.error(error.message);
-            } finally {
-                // conditional message TBD
             }
+            
         }
-        const handleOnDelete = id => {
+        const handleOnDelete = async id => {
             let updateUserProfile = [...allUserLibraries].find(userLibrary => userLibrary.copingSkill.id == id);
             if(updateUserProfile) {
-                removeCskillFromLib(updateUserProfile.id);  // where id stands in for usersId in @DeleteMapping
+               await removeCskillFromLib(updateUserProfile.id);  // where id stands in for usersId in @DeleteMapping
             }
         }
 
@@ -54,35 +55,28 @@ const UserProfile = ({handleNavEdit}) => {
                     fetchCopingSkills();
                 }
             } catch (error) {
+                toast.error("Sorry! This skill could not be permanently deleted.")
                 console.error(error.message);
-            } finally {
-                // conditional message TBD
             }
         }
-        const handleDeleteDatabase = id => {
-            let permRemoveCustomSkill = [...allCopingSkills]
-            .filter(copingSkill => copingSkill.moonlitDefault == false)
-            .find(copingSkill => copingSkill.id == id);
 
-            if(permRemoveCustomSkill) {
-                removeCskillFromDatabase(permRemoveCustomSkill.id);  // where id stands in for copingSkillsId in @DeleteMapping
+        const handleDelete = async copingSkill => {
+            if (copingSkill.moonlitDefault == true) { // default skills are read-only and can only be added/deleted from the profile view
+               await handleOnDelete(copingSkill.id);
+            } else if(copingSkill.moonlitDefault == false) { // custom user-created skills can be permanently deleted, and are removed from DB concurrently from profile removal
+               await handleOnDelete(copingSkill.id);
+               await removeCskillFromDatabase(copingSkill.id);
             }
         }
-        function handleDelete(copingSkill) {
-            if (copingSkill.moonlitDefault == true) {
-                handleOnDelete(copingSkill.id);
-            } else if(copingSkill.moonlitDefault == false) {
-                handleOnDelete(copingSkill.id);
-                handleDeleteDatabase(copingSkill.id);
-            }
-        }
-        let userLibrary = [...allUserLibraries].filter(userLibrary => userLibrary.user.id === 1)
+        let userLibrary = [...allUserLibraries].filter(userLibrary => userLibrary.user.id === 1) // favorited coping skills are conditionally rendered based on user 1's demo behavior
         let favCskills = userLibrary.map(userLibrary => {
             return (
             <div key={userLibrary.copingSkill.title}>
                 <ReusableItem cskill={userLibrary.copingSkill} />
                 <div className="button" style={{display: 'flex', justifyContent: 'center', textAlign: 'center', marginTop: '5px', marginBottom: '10px', gap: '5px'}}>
-                    <ReusableButton onClick={() => handleNavEdit(userLibrary.copingSkill.id)} text={"Edit"}  style={{marginTop: "10px", width: "50px", height: "20px", textAlign: "center", alignContent: "center", justifyContent: "center", borderRadius: "8px", border: "none"}} />
+                    { userLibrary.copingSkill.moonlitDefault ?
+                     '' : <ReusableButton onClick={() => handleNavEdit(userLibrary.copingSkill.id)} text={"Edit"}  style={{marginTop: "10px", width: "50px", height: "20px", textAlign: "center", alignContent: "center", justifyContent: "center", borderRadius: "8px", border: "none"}} />
+                    }
                     <ReusableButton onClick={() => handleDelete(userLibrary.copingSkill)} text={"Delete"} style={{marginTop: "10px", width: "50px", height: "20px", textAlign: "center", alignContent: "center", justifyContent: "center", borderRadius: "8px", border: "none"}} />
                 </div>
             </div>
@@ -90,16 +84,17 @@ const UserProfile = ({handleNavEdit}) => {
         })
 
         let userInfo = [...allUsers].find(userInfo => userInfo.id == 1)
-        console.log(userInfo)
-
 
         return (
         <div>
             <h1 className="header-title">User Profile</h1>
             <h2 className="subtitle">Welcome {userInfo.firstName}</h2>
-            {darkMode ?
-                <ReusableButton onClick={toggleThemeMode} svg="/moon-regular-full.svg" style={{marginTop: '10px', marginLeft: '440px', width: '35px', height: '35px', justifyContent: 'center', alignItems: 'center', border: 'none', backgroundColor: 'var(--global-page-bg-color)'}} />
-                : <ReusableButton onClick={toggleThemeMode} svg="/sun-regular-full.svg" style={{marginTop: '10px', marginLeft: '440px', width: '35px', height: '35px', justifyContent: 'center', alignItems: 'center', border: 'none', color: 'var(--off-white-variant-color)', backgroundColor: 'var(--global-page-bg-color)'}}/> 
+                {lightMode ?
+                <div className="lightdarkmode">
+                     <ReusableButton onClick={toggleThemeMode}  ariaLabel={"Switch to dark mode."} svg="/moon-regular-full.svg" style={{width: '35px', height: '35px', border: 'none', backgroundColor: 'transparent', filter: 'invert(1)'}} />
+                </div>
+                : <div className="lightdarkmode"> <ReusableButton onClick={toggleThemeMode} ariaLabel={"Switch to light mode."} svg="/sun-regular-full.svg" style={{width: '35px', height: '35px', border: 'none', color: 'var(--offwhite-variant-color)', backgroundColor: 'transparent', filter: 'invert(1)'}}/> 
+                </div>
             }
             <br></br>
             <main className="subtitle">
@@ -112,7 +107,7 @@ const UserProfile = ({handleNavEdit}) => {
             <h3 className="subtitle"><b>My Coping Skills</b></h3> <br></br>
             <section>
                 <div>
-                    { (userLibrary.length && favCskills.length > 0) ? <div>{favCskills}</div> : <div><p>Favorited coping skills will show up here!</p></div>}
+                    { (userLibrary.length && favCskills.length > 0) ? <div>{favCskills}</div> : <div className="body" style={{display: 'flex', justifyContent: 'center'}}><p>Favorited coping skills will show up here!</p></div>}
                 </div>
                 <br></br>
                 <div className="button" style={{textAlign: 'center', marginTop: '20px'}}>

@@ -1,4 +1,5 @@
 import { createContext, useEffect, useState } from 'react';
+import {toast} from 'react-toastify';
 import { CopingSkill, User, UserLibrary } from '../classes/index.jsx';
 
 export const DataContext = createContext();
@@ -11,9 +12,9 @@ export const DataProvider = ({ children }) => {
     const [allUserLibraries, setAllUserLibraries] = useState(null);
 
     const [userAccess, setUserAccess] = useState(false); // assume always not logged in initially
-    const [darkMode, setDarkMode] = useState(false); // assume always not in Dark Mode initially
+    const [lightMode, setLightMode] = useState(false); // assume always not in Light Mode initially
 
-    const fetchCopingSkills = async () => {
+    const fetchCopingSkills = async () => { // retrieve data to consume and use across site
         const copingSkills = [];
 
         try {
@@ -35,8 +36,7 @@ export const DataProvider = ({ children }) => {
                 copingSkill.moonlitDefault,
                 );
                 copingSkills.push(newCopingSkill);
-            })
-                console.log('copingSkills', copingSkills)         
+            })       
         } catch (error) {
                 console.error(error.message);
         } finally {
@@ -61,8 +61,8 @@ export const DataProvider = ({ children }) => {
                 let newUser = new User(user.id, user.username, user.email, user.firstName);
                 users.push(newUser);
             })
-            console.log('users', users);
         } catch (error) {
+            toast.error("Unable to retrieve account information. Please refresh the page once the connection is restored.")
             console.error(error.message);
         } finally {
             setAllUsers(users);
@@ -101,7 +101,6 @@ export const DataProvider = ({ children }) => {
                 );
                 userLibraries.push(newUserLibrary);
             });
-              console.log('userLibraries', userLibraries);
         } catch (error) {
             console.error(error.message);
         } finally {
@@ -109,7 +108,7 @@ export const DataProvider = ({ children }) => {
         }
     };
 
-    useEffect(() => {
+    useEffect(() => { // need to fetch everything upfront to be readily available when called
         fetchCopingSkills();
         fetchUsers();
         fetchUserLibraries();
@@ -123,38 +122,30 @@ export const DataProvider = ({ children }) => {
         }
     }, [allCopingSkills, allUsers, allUserLibraries])
 
-    const userLogin = () => {
-        setUserAccess(true);
+    const lightModeEnabled = () => {
+        setLightMode(true);
     }
 
-    const userLogOut = () => {
-        setUserAccess(false);
-    }
-
-    const darkModeEnabled = () => {
-        setDarkMode(true);
-    }
-
-    const darkModeDisabled = () => {
-        setDarkMode(false);
+    const lightModeDisabled = () => {
+        setLightMode(false);
     }
 
      const toggleThemeMode = () => {
-        if (!darkMode) { // !darkMode checks whether Dark Mode is currently inactive
-          darkModeEnabled(); // event handler to ACTUALLY change useState to enable Dark Mode
+        if (!lightMode) { // !lightMode checks whether Light Mode is currently inactive
+          lightModeEnabled(); // event handler to ACTUALLY change useState to enable Light Mode
         } else {
-            darkModeDisabled(); // event handler to ACTUALLY change useState to disable Dark Mode
+            lightModeDisabled(); // event handler to change state --> disable Light Mode
         }
     }
 
-    useEffect(() => {
+    useEffect(() => { // consumes the .lightMode css class and  applies it via toggleTheme as an extension of:root/alt palette
         const colorTheme = document.documentElement.classList; 
-        colorTheme.toggle("darkMode", darkMode);
-    },[darkMode])
+        colorTheme.toggle("lightMode", lightMode);
+    },[lightMode])
 
     return (
         <DataContext.Provider
-        value = {{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills, fetchUsers, fetchUserLibraries, setUserAccess, userAccess, userLogin, userLogOut, darkMode, darkModeEnabled, darkModeDisabled, toggleThemeMode}}>
+        value = {{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills, fetchUsers, fetchUserLibraries, setUserAccess, userAccess, lightMode, lightModeEnabled, lightModeDisabled, toggleThemeMode}}>
             {children}
         </DataContext.Provider>
     )

@@ -1,8 +1,7 @@
 import {use, useState} from 'react';
 import {useNavigate} from 'react-router';
 import {DataContext} from '../../../context/DataContext';
-import {ReusableButton, ReusableFormInput, ReusableInputValidation} from '../../layout-assets/index';
-import {Loading} from '../../layout-assets/index';
+import {Loading, ReusableButton, ReusableFormInput, ReusableInputValidation} from '../../layout-assets/index';
 
 const UserLoginPage = () => {
     const {isLoading, allUsers, userAccess, setUserAccess} = use(DataContext);
@@ -29,15 +28,14 @@ const UserLoginPage = () => {
     if (isLoading) {
         return <Loading />
     } else {
-        const handleLoginRequest = event => {
+        const handleLoginRequest = event => { 
         event.preventDefault();
-        console.log("Login request submitted.");
-         let userCredential = [...allUsers].find(user => user.username == username);
+         let userCredential = [...allUsers].find(user => user.username == username); // find username in DB
          let passwordCredential = "moonlitDemo25"; // dummy password 
-        if(userCredential && password === passwordCredential) {
+        if(userCredential && password === passwordCredential) { // if username from DB + dummy password match --> predfined demo user cred verified
             setInputErrorFound(false);
             setInputErrorMessage('');
-            setUserAccess(true);
+            setUserAccess(true); // simulated login
             handleSignedInRedirect();
         } else {
             setInputErrorFound(true);
@@ -45,14 +43,12 @@ const UserLoginPage = () => {
             setUserAccess(false); 
             }
         }
-    
-
 
     return (
-        <div>
+        <div className="custom-form">
             <form onSubmit={handleLoginRequest}>
-                <h2 className="subtitle">Login</h2>
-                <label className="detail-description">
+                <h2 className="subtitle">Login</h2> <br></br>
+                <label>
                     Username:
                     <br></br>
                     <ReusableFormInput 
@@ -63,9 +59,9 @@ const UserLoginPage = () => {
                         placeholder = "Please enter your username"
                         pattern= "[a-z]{4,}" // revise to match title reqs
                         title = "Must be at least 4 characters and contain 1 lowercase letter." 
-                    />
+                    /><br></br>
                 </label>
-                <label className="detail-description">
+                <label>
                     Password:
                     <br></br>
                     <ReusableFormInput 

@@ -49,23 +49,6 @@ li a:hover{
     padding-bottom: 25px;
 }
 
-.contact-form{
-    text-align: left;
-    font-size: large;
-    font-weight: lighter;
-    line-height: 30px;
-    padding: 20px;
-    width: 500px;
-    height: 300px;
-    color: var(--offwhite-variant-color);
-}
-
-@media (max-width: 500px) {
-    .contact-form{
-        max-width: fit-content;
-        margin-left: -50px;
-    }
-}
 input{
     text-align:left;
     width: 100%;
@@ -75,12 +58,16 @@ input{
     padding-right: 50px;
     padding-left: 6px;
     border-radius: 8px;
-    background-color: var(--link-hover-color); /* #c2baf1 -- only page using it outside of a link*/
-    border: 1px solid var(--link-hover-color);
+    background-color: var(--form-input-field-color);
+    border: 1px solid var(--form-input-field-color);
     color: var(--offwhite-variant-color);
     display: inline-block;
-    box-sizing: borderbox;
 }
+input::placeholder, textarea::placeholder {
+  color: var(--form-placeholder-font-color);
+  opacity: 1;
+}
+
 textarea{
     width: 100%;
     height: 90px;
@@ -90,11 +77,12 @@ textarea{
     padding-top: 4px;
     padding-bottom: 4px;
     border-radius: 8px;
-    background-color: var(--link-hover-color);
-    border: 1px solid var(--link-hover-color);
+    background-color: var(--form-input-field-color);
+    border: 1px solid var(--form-input-field-color);
     color: var(--offwhite-variant-color);
     font-family:Arial, Helvetica, sans-serif;
 }
+
 .button{
       transition: color .1s ease-in-out, background-color .1s ease-in-out;
 }
@@ -104,25 +92,32 @@ textarea{
     color: var(--offwhite-variant-color);
 }
 
-.custom-form{
+.lightdarkmode {
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-top: 10px;
+}
+
+.lightdarkmode :hover {
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.custom-form{
+    display: flex;
+    justify-content: center;
     text-align: center;
-    padding-bottom: 25px;
     text-align: left;
     font-size: large;
     font-weight: lighter;
     line-height: 30px;
     padding: 20px;
-    width: full;
-    height: full;
     color: var(--offwhite-variant-color);
 }
 
 @media (max-width: 650px){
     .custom-form{
-        display: flex;
         flex-direction: column;
         position: relative;
         width: 75%;
@@ -144,7 +139,6 @@ textarea{
     opacity: 85%;
     padding-top: 3%;
     line-height: 1.5rem;
-    font-size: regular;
 }
 
 .edit-custom-form{
@@ -168,27 +162,13 @@ textarea{
     }
 }
 
-.about-logo-container{
+.about-logo-container, .portrait-container{
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.about-logo{
-    width: 200px;
-    height: 200px;
-    margin-top: 30px;
-    border-radius: 50%;
-    object-fit: fill;
-}
-
-.portrait-container{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.portrait{
+.about-logo, .portrait{
     width: 200px;
     height: 200px;
     margin-top: 30px;
@@ -209,12 +189,19 @@ textarea{
 @media (max-width: 650px){
     .errorMessage{
         font-size: 13px;
-        display: flex;
-        flex-direction: column;
         margin-top: 20%;
         margin-bottom: 20%;
-        align-items: center;
-        line-height: 3.5rem;
-        color: var(--primary-font-color);
 }
+}
+
+.login-form{
+    justify-content: center;
+    text-align: left;
+    font-size: large;
+    font-weight: lighter;
+    line-height: 30px;
+    padding: 20px;
+    width: 500px;
+    height: 300px;
+    color: var(--offwhite-variant-color);
 }
