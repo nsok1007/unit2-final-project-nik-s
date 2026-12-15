@@ -92,8 +92,8 @@ const UserProfile = ({handleNavEdit}) => {
             <h1 className="header-title">User Profile</h1>
             <h2 className="subtitle">Welcome {userInfo.firstName}</h2>
             {darkMode ?
-                <ReusableButton onClick={toggleThemeMode} svg="/moon-regular-full.svg" style={{marginTop: '10px', marginLeft: '440px', width: '35px', height: '35px', display: 'flex',justifyContent: 'center', alignItems: 'center', border: 'none', backgroundColor: 'transparent', filter: 'invert(1)'}} /> /* @mediaQuery to fix mobile placement */
-                : <ReusableButton onClick={toggleThemeMode} svg="/sun-regular-full.svg" style={{marginTop: '10px', marginLeft: '440px', width: '35px', height: '35px', display: 'flex',justifyContent: 'center', alignItems: 'center', border: 'none', color: 'var(--off-white-variant-color)', backgroundColor: 'transparent', filter: 'invert(1)'}}/> 
+                <ReusableButton onClick={toggleThemeMode}  ariaLabel={"Switch to light mode."} svg="/moon-regular-full.svg" style={{marginTop: '10px', marginLeft: '440px', width: '35px', height: '35px', display: 'flex',justifyContent: 'center', alignItems: 'center', border: 'none', backgroundColor: 'transparent', filter: 'invert(1)'}} /> /* @mediaQuery to fix mobile placement */
+                : <ReusableButton onClick={toggleThemeMode} ariaLabel={"Switch to dark mode."} svg="/sun-regular-full.svg" style={{marginTop: '10px', marginLeft: '440px', width: '35px', height: '35px', display: 'flex',justifyContent: 'center', alignItems: 'center', border: 'none', color: 'var(--off-white-variant-color)', backgroundColor: 'transparent', filter: 'invert(1)'}}/> 
             }
             <br></br>
             <main className="subtitle">
