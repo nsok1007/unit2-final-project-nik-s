@@ -58,7 +58,7 @@ export default function App(){
                     <CopingSkillDetailsPage 
                         handleNavBack={handleNavEdit} />
                     } 
-                />
+                /> {/* utilize ternary conditions to restrict access based on login status */}
                 {userAccess ?
                 <Route path="/features/coping-tools/customskilladdform" element={
                     <CustomSkillAddForm 

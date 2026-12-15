@@ -28,14 +28,14 @@ const UserLoginPage = () => {
     if (isLoading) {
         return <Loading />
     } else {
-        const handleLoginRequest = event => {
+        const handleLoginRequest = event => { 
         event.preventDefault();
-         let userCredential = [...allUsers].find(user => user.username == username);
+         let userCredential = [...allUsers].find(user => user.username == username); // find username in DB
          let passwordCredential = "moonlitDemo25"; // dummy password 
-        if(userCredential && password === passwordCredential) {
+        if(userCredential && password === passwordCredential) { // if username from DB + dummy password match --> predfined demo user cred verified
             setInputErrorFound(false);
             setInputErrorMessage('');
-            setUserAccess(true);
+            setUserAccess(true); // simulated login
             handleSignedInRedirect();
         } else {
             setInputErrorFound(true);

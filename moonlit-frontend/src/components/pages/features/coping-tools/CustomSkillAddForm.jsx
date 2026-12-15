@@ -29,7 +29,7 @@ const CustomSkillAddForm = ({handleNavCopingSkills}) => {
                 const errorMessage = await response.json(); // unpackages json
                 throw new Error(errorMessage.message || `Error: ${response.status}`);
             } else {
-                fetchUserLibraries();
+                fetchUserLibraries(); // feature requires adding to user library where 'saved/favorited' skills are populated --> updates user_libraries
                 toUserProfile('/userProfile');
                 toast.success("Success! Your new skill has been saved to your profile.");
             }

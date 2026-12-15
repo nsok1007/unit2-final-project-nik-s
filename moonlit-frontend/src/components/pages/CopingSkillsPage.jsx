@@ -35,7 +35,7 @@ const CopingSkillsPage = () => {
 
     const handleAddSkillOnClick = (cskill) => {
         for (const userLibrary of allUserLibraries) {
-            if (userLibrary.copingSkill.id == cskill.id && userLibrary.user.id == 1 ) {
+            if (userLibrary.copingSkill.id == cskill.id && userLibrary.user.id == 1 ) { // checks for duplicates: if the copingSkill.id of skill to save already exists in user 1's lib -- nope
                 toast.error("Coping Skill has already been added.")
                 return
             }   

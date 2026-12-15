@@ -14,7 +14,7 @@ export const DataProvider = ({ children }) => {
     const [userAccess, setUserAccess] = useState(false); // assume always not logged in initially
     const [lightMode, setLightMode] = useState(false); // assume always not in Light Mode initially
 
-    const fetchCopingSkills = async () => {
+    const fetchCopingSkills = async () => { // retrieve data to consume and use across site
         const copingSkills = [];
 
         try {
@@ -108,7 +108,7 @@ export const DataProvider = ({ children }) => {
         }
     };
 
-    useEffect(() => {
+    useEffect(() => { // need to fetch everything upfront to be readily available when called
         fetchCopingSkills();
         fetchUsers();
         fetchUserLibraries();
@@ -131,14 +131,14 @@ export const DataProvider = ({ children }) => {
     }
 
      const toggleThemeMode = () => {
-        if (!lightMode) { // !lightMode checks whether Dark Mode is currently inactive
+        if (!lightMode) { // !lightMode checks whether Light Mode is currently inactive
           lightModeEnabled(); // event handler to ACTUALLY change useState to enable Light Mode
         } else {
             lightModeDisabled(); // event handler to change state --> disable Light Mode
         }
     }
 
-    useEffect(() => {
+    useEffect(() => { // consumes the .lightMode css class and  applies it via toggleTheme as an extension of:root/alt palette
         const colorTheme = document.documentElement.classList; 
         colorTheme.toggle("lightMode", lightMode);
     },[lightMode])

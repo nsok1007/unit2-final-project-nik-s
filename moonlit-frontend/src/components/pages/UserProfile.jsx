@@ -61,14 +61,14 @@ const UserProfile = ({handleNavEdit}) => {
         }
 
         const handleDelete = async copingSkill => {
-            if (copingSkill.moonlitDefault == true) {
+            if (copingSkill.moonlitDefault == true) { // default skills are read-only and can only be added/deleted from the profile view
                await handleOnDelete(copingSkill.id);
-            } else if(copingSkill.moonlitDefault == false) {
+            } else if(copingSkill.moonlitDefault == false) { // custom user-created skills can be permanently deleted, and are removed from DB concurrently from profile removal
                await handleOnDelete(copingSkill.id);
                await removeCskillFromDatabase(copingSkill.id);
             }
         }
-        let userLibrary = [...allUserLibraries].filter(userLibrary => userLibrary.user.id === 1)
+        let userLibrary = [...allUserLibraries].filter(userLibrary => userLibrary.user.id === 1) // favorited coping skills are conditionally rendered based on user 1's demo behavior
         let favCskills = userLibrary.map(userLibrary => {
             return (
             <div key={userLibrary.copingSkill.title}>

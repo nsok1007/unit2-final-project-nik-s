@@ -37,7 +37,7 @@ const CustomSkillEditForm = ({handleNavBack}) => {
                 throw new Error(errorMessage.message || `Error: ${response.status}`);
                 } else {
                     fetchUserLibraries(); // fixes edit change w/out refresh
-                    setEditedCustomSkill(newCopingSkillDTO); // originally cskillsId (from useParams) userLibrary.copingSkill.id)
+                    setEditedCustomSkill(newCopingSkillDTO);
                     toast.success("Success! Changes saved.");
                 }
             } catch (error) {
@@ -60,7 +60,7 @@ const CustomSkillEditForm = ({handleNavBack}) => {
             event.preventDefault();
             const newCopingSkillDTO = new CopingSkillDTO(editedCustomSkill.title, editedCustomSkill.description,1);
             if (newCopingSkillDTO.isValid()) {
-                EditCustomSkillDetails(newCopingSkillDTO); // copingSkillsId String != Long (required)
+                EditCustomSkillDetails(newCopingSkillDTO);
             } else toast.error(`Invalid coping skill. Please provide a name and description.`); 
         }
         
