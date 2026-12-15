@@ -12,7 +12,7 @@ export const DataProvider = ({ children }) => {
     const [allUserLibraries, setAllUserLibraries] = useState(null);
 
     const [userAccess, setUserAccess] = useState(false); // assume always not logged in initially
-    const [darkMode, setDarkMode] = useState(false); // assume always not in Dark Mode initially
+    const [lightMode, setLightMode] = useState(false); // assume always not in Light Mode initially
 
     const fetchCopingSkills = async () => {
         const copingSkills = [];
@@ -130,30 +130,30 @@ export const DataProvider = ({ children }) => {
         setUserAccess(false);
     }
 
-    const darkModeEnabled = () => {
-        setDarkMode(true);
+    const lightModeEnabled = () => {
+        setLightMode(true);
     }
 
-    const darkModeDisabled = () => {
-        setDarkMode(false);
+    const lightModeDisabled = () => {
+        setLightMode(false);
     }
 
      const toggleThemeMode = () => {
-        if (!darkMode) { // !darkMode checks whether Dark Mode is currently inactive
-          darkModeEnabled(); // event handler to ACTUALLY change useState to enable Dark Mode
+        if (!lightMode) { // !lightMode checks whether Dark Mode is currently inactive
+          lightModeEnabled(); // event handler to ACTUALLY change useState to enable Light Mode
         } else {
-            darkModeDisabled(); // event handler to ACTUALLY change useState to disable Dark Mode
+            lightModeDisabled(); // event handler to change state --> disable Light Mode
         }
     }
 
     useEffect(() => {
         const colorTheme = document.documentElement.classList; 
-        colorTheme.toggle("darkMode", darkMode);
-    },[darkMode])
+        colorTheme.toggle("lightMode", lightMode);
+    },[lightMode])
 
     return (
         <DataContext.Provider
-        value = {{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills, fetchUsers, fetchUserLibraries, setUserAccess, userAccess, userLogin, userLogOut, darkMode, darkModeEnabled, darkModeDisabled, toggleThemeMode}}>
+        value = {{isLoading, allCopingSkills, allUsers, allUserLibraries, fetchCopingSkills, fetchUsers, fetchUserLibraries, setUserAccess, userAccess, userLogin, userLogOut, lightMode, lightModeEnabled, lightModeDisabled, toggleThemeMode}}>
             {children}
         </DataContext.Provider>
     )

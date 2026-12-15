@@ -7,7 +7,7 @@ import ReusableButton from '../layout-assets/ReusableButton'
 import {Loading} from '../layout-assets/index'
 
 const UserProfile = ({handleNavEdit}) => {
-    const{isLoading, allUsers, allUserLibraries, fetchCopingSkills, fetchUserLibraries, darkMode, toggleThemeMode} = use(DataContext);
+    const{isLoading, allUsers, allUserLibraries, fetchCopingSkills, fetchUserLibraries, lightMode, toggleThemeMode} = use(DataContext);
 
     const toCreateCustomSkillForm = useNavigate();
     const handlePageRedirect = () => {
@@ -84,16 +84,17 @@ const UserProfile = ({handleNavEdit}) => {
         })
 
         let userInfo = [...allUsers].find(userInfo => userInfo.id == 1)
-        console.log(userInfo)
-
 
         return (
         <div>
             <h1 className="header-title">User Profile</h1>
             <h2 className="subtitle">Welcome {userInfo.firstName}</h2>
-            {darkMode ?
-                <ReusableButton onClick={toggleThemeMode}  ariaLabel={"Switch to light mode."} svg="/moon-regular-full.svg" style={{marginTop: '10px', marginLeft: '440px', width: '35px', height: '35px', display: 'flex',justifyContent: 'center', alignItems: 'center', border: 'none', backgroundColor: 'transparent', filter: 'invert(1)'}} /> /* @mediaQuery to fix mobile placement */
-                : <ReusableButton onClick={toggleThemeMode} ariaLabel={"Switch to dark mode."} svg="/sun-regular-full.svg" style={{marginTop: '10px', marginLeft: '440px', width: '35px', height: '35px', display: 'flex',justifyContent: 'center', alignItems: 'center', border: 'none', color: 'var(--off-white-variant-color)', backgroundColor: 'transparent', filter: 'invert(1)'}}/> 
+                {lightMode ?
+                <div className="lightdarkmode">
+                     <ReusableButton onClick={toggleThemeMode}  ariaLabel={"Switch to dark mode."} svg="/moon-regular-full.svg" style={{width: '35px', height: '35px', border: 'none', backgroundColor: 'transparent', filter: 'invert(1)'}} />
+                </div>
+                : <div className="lightdarkmode"> <ReusableButton onClick={toggleThemeMode} ariaLabel={"Switch to light mode."} svg="/sun-regular-full.svg" style={{width: '35px', height: '35px', border: 'none', color: 'var(--off-white-variant-color)', backgroundColor: 'transparent', filter: 'invert(1)'}}/> 
+                </div>
             }
             <br></br>
             <main className="subtitle">

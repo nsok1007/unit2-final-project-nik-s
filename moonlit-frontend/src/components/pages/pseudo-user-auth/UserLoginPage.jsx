@@ -45,10 +45,10 @@ const UserLoginPage = () => {
         }
 
     return (
-        <div>
+        <div className="custom-form">
             <form onSubmit={handleLoginRequest}>
-                <h2 className="subtitle">Login</h2>
-                <label className="detail-description">
+                <h2 className="subtitle">Login</h2> <br></br>
+                <label>
                     Username:
                     <br></br>
                     <ReusableFormInput 
@@ -59,9 +59,9 @@ const UserLoginPage = () => {
                         placeholder = "Please enter your username"
                         pattern= "[a-z]{4,}" // revise to match title reqs
                         title = "Must be at least 4 characters and contain 1 lowercase letter." 
-                    />
+                    /><br></br>
                 </label>
-                <label className="detail-description">
+                <label>
                     Password:
                     <br></br>
                     <ReusableFormInput 

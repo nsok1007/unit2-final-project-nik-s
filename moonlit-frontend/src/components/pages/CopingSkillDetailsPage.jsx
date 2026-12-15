@@ -14,11 +14,6 @@ const CopingSkillsDetailsPage = () => {
     const handleNavBack = () => {
         toCopingSkills('../copingskills');
     };
-    
-    // const toUserProfile = useNavigate(); // UserProfile/custom --> UserProfile
-    // const handleUserNavBack = () => {
-    //     toUserProfile('./UserProfile.jsx')
-    // }
 
     if (isLoading){
         return <Loading/>

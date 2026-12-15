@@ -37,7 +37,7 @@ nav h1 a{
 }
 
 nav h1 a:hover{
-    color: var(--link-hover-color); /* doesn't render with either hex value OR variable; a.active also doesn't render*/
+    color: var(--link-hover-color);
 }
 
 nav a, navNavLink {
@@ -68,7 +68,7 @@ nav a.active{
         color: var(--link-hover-color);
     }
     nav a.active{
-    color: var(--nav-burger-active-color); /* renders in the normal nav bar -- not burger nav menu*/
+    color: var(--nav-link-active-color); 
     transition: color 1s ease-in-out;
     }
 }
